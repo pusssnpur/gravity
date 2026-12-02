@@ -16,6 +16,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <zlib.h>
 
 #include "henge-ios-jit.h"
 #include "henge-vm.h"
@@ -403,4 +404,53 @@ int henge_tl_run(const char *path, const char *out_path, char *err, size_t errle
     int code = atomic_load(&exit_code);
     fprintf(stderr, "henge: tl: %s returned %d\n", path, code);
     return code;
+}
+
+int henge_tl_extract_tgz_file(const char *tgz_path, const char *out_path, char *err, size_t errlen) {
+    gzFile gz = gzopen(tgz_path, "rb");
+    if (!gz) { snprintf(err, errlen, "Could not open %s.", tgz_path); return -1; }
+    unsigned char hdr[512];
+    int extracted = 0;
+    while (gzread(gz, hdr, 512) == 512) {
+        int zero = 1;
+        for (int i = 0; i < 512; i++) if (hdr[i]) { zero = 0; break; }
+        if (zero) break;
+        unsigned long long size = 0;
+        for (int i = 124; i < 136 && hdr[i]; i++) {
+            if (hdr[i] >= '0' && hdr[i] <= '7') size = size * 8 + (unsigned)(hdr[i] - '0');
+        }
+        char type = (char)hdr[156];
+        if (type == '0' || type == '\0') {
+            int out = open(out_path, O_CREAT | O_TRUNC | O_WRONLY, 0755);
+            if (out < 0) { snprintf(err, errlen, "Could not write %s: %s", out_path, strerror(errno)); gzclose(gz); return -1; }
+            char buf[65536];
+            unsigned long long rem = size;
+            while (rem > 0) {
+                unsigned chunk = rem > sizeof buf ? (unsigned)sizeof buf : (unsigned)rem;
+                int n = gzread(gz, buf, chunk);
+                if (n <= 0) { close(out); remove(out_path); snprintf(err, errlen, "Truncated archive."); gzclose(gz); return -1; }
+                ssize_t off = 0;
+                while (off < n) {
+                    ssize_t w = write(out, buf + off, (size_t)(n - off));
+                    if (w <= 0) { close(out); remove(out_path); snprintf(err, errlen, "Write failed: %s", strerror(errno)); gzclose(gz); return -1; }
+                    off += w;
+                }
+                rem -= (unsigned long long)n;
+            }
+            close(out);
+            chmod(out_path, 0755);
+            extracted = 1;
+            break;
+        }
+        unsigned long long skip = ((size + 511ULL) / 512ULL) * 512ULL;
+        char scratch[4096];
+        while (skip > 0) {
+            unsigned chunk = skip > sizeof scratch ? (unsigned)sizeof scratch : (unsigned)skip;
+            if (gzread(gz, scratch, chunk) != (int)chunk) break;
+            skip -= chunk;
+        }
+    }
+    gzclose(gz);
+    if (!extracted) { snprintf(err, errlen, "Archive contained no file."); return -1; }
+    return 0;
 }

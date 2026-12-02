@@ -43,7 +43,9 @@ struct ClaudeTabView: View {
     @AppStorage("terminal.arguments") private var arguments = ""
 
     private var claude: MacApp? {
-        store.apps.first { $0.canRun && ($0.executable as NSString).lastPathComponent.lowercased().hasPrefix("claude") }
+        store.apps.filter { $0.canRun && $0.isAgentCLI }
+            .sorted { !$0.isClaudeCLI && $1.isClaudeCLI }
+            .first
     }
 
     private var blocked: Bool { !session.started && henge_tl_ran_program() != 0 }
@@ -157,11 +159,29 @@ struct ClaudeTabView: View {
                         DeskHeading("Tips")
                         tips
                     } else {
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 12) {
                             Label("Google Antigravity isn't here yet", systemImage: "shippingbox")
                                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(Desk.text)
-                            Text("Bring it in once through Macs → Mac Apps…, then it opens from this tab.")
+                            Text("Download the official macOS arm64 Google Antigravity CLI (agy), or bring it in through Macs → Mac Apps….")
                                 .font(.system(size: 14)).foregroundStyle(Desk.dim)
+                            Button {
+                                store.installAntigravityCLI()
+                            } label: {
+                                if let busy = store.busy {
+                                    HStack(spacing: 8) {
+                                        ProgressView().tint(.white)
+                                        Text(busy)
+                                    }
+                                } else {
+                                    Label("Install Google Antigravity CLI", systemImage: "arrow.down.circle.fill")
+                                }
+                            }
+                            .buttonStyle(TabButtonStyle())
+                            .disabled(store.busy != nil)
+                            if let problem = store.problem {
+                                Text(problem)
+                                    .font(.system(size: 13)).foregroundStyle(Desk.bad)
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading).padding(16).deskCard(radius: 16)
                     }

@@ -172,7 +172,7 @@ final class TerminalSession: ObservableObject {
         try? fm.createDirectory(at: Sharing.folder, withIntermediateDirectories: true)
         setenv("HENGE_SHARED", Sharing.folder.path, 1) // for the tools
         env.append("HENGE_SHARED=" + Sharing.folder.path)
-        if (app.executable as NSString).lastPathComponent.lowercased().hasPrefix("claude") {
+        if app.isAgentCLI {
             args += ["--add-dir", Sharing.folder.path]
             let chats = ProjectMaker.moveChats(home: Self.home, here: Self.projects.path)
             if chats > 0 { HengeLog.log("macapps", "terminal: \(chats) chat(s) of an earlier install are in /resume again") }
@@ -183,7 +183,7 @@ final class TerminalSession: ObservableObject {
                 env.append(s.export())
                 let config = Self.home.appendingPathComponent("henge-tools.json")
                 s.writeConfig(to: config, github: GitHubToken.read())
-                args += ["--mcp-config", config.path]
+                if app.isClaudeCLI { args += ["--mcp-config", config.path] }
                 env += ["MCP_TOOL_TIMEOUT=1800000", "MCP_TIMEOUT=60000"]
                 server = s
                 // In the background iOS takes the port away; it is opened again before the program asks.

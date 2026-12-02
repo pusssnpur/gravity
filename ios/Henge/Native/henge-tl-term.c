@@ -219,7 +219,7 @@ static int proc_spawn(pid_t *pid, const char *path, const posix_spawn_file_actio
     static unsigned next;
     const char *base = path ? strrchr(path, '/') : NULL;
     base = base ? base + 1 : path;
-    if (!path || !argv || !strncmp(base, "claude", 6) || (g_argv && !strcmp(path, g_argv[0])) || !tl_tool_exists(path)) return -1;
+    if (!path || !argv || !strncmp(base, "antigravity", 11) || !strcmp(base, "agy") || !strncmp(base, "claude", 6) || (g_argv && !strcmp(path, g_argv[0])) || !tl_tool_exists(path)) return -1;
     pthread_once(&room_once, give_room);
     struct Proc *p = NULL;
     pthread_mutex_lock(&procs_lock);

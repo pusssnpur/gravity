@@ -34,6 +34,13 @@ struct MacApp: Identifiable, Hashable {
     }
 
     var canRun: Bool { kind == Int32(HENGE_TL_PROGRAM.rawValue) }
+    var isClaudeCLI: Bool {
+        (executable as NSString).lastPathComponent.lowercased().hasPrefix("claude")
+    }
+    var isAgentCLI: Bool {
+        let n = (executable as NSString).lastPathComponent.lowercased()
+        return n.hasPrefix("antigravity") || n == "agy" || n.hasPrefix("claude")
+    }
     /// An AppKit app opens against Henge's own AppKit (experimental: browsers built on Chromium are what it is made for).
     var canOpenWindowed: Bool { kind == Int32(HENGE_TL_APPKIT.rawValue) && arm64 }
 
@@ -155,6 +162,52 @@ final class MacAppsStore: ObservableObject {
             return
         }
         bring(in: samples)
+    }
+
+    func installAntigravityCLI() {
+        guard busy == nil else { return }
+        busy = "Downloading Google Antigravity CLI…"
+        problem = nil
+        let folder = Self.folder
+        Task.detached(priority: .userInitiated) {
+            var trouble: String?
+            do {
+                let manifestURL = URL(string: "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json")!
+                let (manifestData, _) = try await URLSession.shared.data(from: manifestURL)
+                guard let obj = try JSONSerialization.jsonObject(with: manifestData) as? [String: Any],
+                      let dlStr = obj["url"] as? String,
+                      let dlURL = URL(string: dlStr) else {
+                    throw NSError(domain: "Gravity", code: 1, userInfo: [NSLocalizedDescriptionKey: "Could not read Antigravity CLI manifest."])
+                }
+                let version = (obj["version"] as? String) ?? ""
+                await MainActor.run {
+                    self.busy = version.isEmpty ? "Downloading Google Antigravity CLI…" : "Downloading Google Antigravity CLI \(version)…"
+                }
+                let (tmpURL, _) = try await URLSession.shared.download(from: dlURL)
+                defer { try? FileManager.default.removeItem(at: tmpURL) }
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let dest = folder.appendingPathComponent("antigravity")
+                try? FileManager.default.removeItem(at: dest)
+                var err = [CChar](repeating: 0, count: 512)
+                if henge_tl_extract_tgz_file(tmpURL.path, dest.path, &err, err.count) != 0 {
+                    throw NSError(domain: "Gravity", code: 2, userInfo: [NSLocalizedDescriptionKey: String(cString: err)])
+                }
+                if MacApp(url: dest) == nil {
+                    try? FileManager.default.removeItem(at: dest)
+                    throw NSError(domain: "Gravity", code: 3, userInfo: [NSLocalizedDescriptionKey: "Downloaded binary is not a supported macOS arm64 executable."])
+                }
+                HengeLog.log("macapps", "installed Google Antigravity CLI \(version)")
+            } catch {
+                trouble = error.localizedDescription
+                HengeLog.log("macapps", "installAntigravityCLI failed: \(error.localizedDescription)")
+            }
+            let found = trouble
+            await MainActor.run {
+                self.busy = nil
+                self.problem = found
+                self.reload()
+            }
+        }
     }
 
     func delete(_ app: MacApp) {
@@ -305,7 +358,7 @@ struct MacAppRunView: View {
                     TextField("Arguments (optional)", text: $arguments)
                         .font(.system(size: 15, design: .monospaced)).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .padding(12).deskCard().padding(.top, 12)
-                    if (app.executable as NSString).lastPathComponent.lowercased().hasPrefix("claude") {
+                    if app.isAgentCLI {
                         GitHubConnector()
                     }
                     Button(TerminalSession.shared.started ? "Show Terminal" : "Open in a Terminal") { showTerminal = true }

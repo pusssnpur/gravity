@@ -12,6 +12,8 @@ int henge_tl_import_dmg(const char *dmg, const char *dir, char *err, size_t errl
    .app folders and the programs in bin folders its payloads install). Same results. */
 int henge_tl_import_zip(const char *zip, const char *dir, char *err, size_t errlen);
 int henge_tl_import_pkg(const char *pkg, const char *dir, char *err, size_t errlen);
+/* Extracts the first regular file from a .tar.gz archive to out_path (chmod 0755). Returns 0 or -1 with err. */
+int henge_tl_extract_tgz_file(const char *tgz_path, const char *out_path, char *err, size_t errlen);
 
 /* What an app or program is. kind: what its code needs, worst first (an app linking AppKit is HENGE_TL_APPKIT even
    if it also links Foundation). 0, or -1 with a reason in err. */
