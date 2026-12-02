@@ -45,7 +45,7 @@ enum ProjectMaker {
     /// Google Antigravity keeps a project's chats (and notes) in a folder named after the project's path, which each update of Henge
     /// changes: those of earlier installs go to the name of now. Nothing is overwritten. Returns how many were moved.
     static func moveChats(home: URL, here: String) -> Int {
-        let fm = FileManager.default, all = home.appendingPathComponent(".claude/projects")
+        let fm = FileManager.default, all = home.appendingPathComponent(".gemini/antigravity-cli/projects")
         let id = "[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}"
         guard let now = here.range(of: "(?<=/var/mobile/Containers/Data/Application/)\(id)(?=/)", options: .regularExpression).map({ String(here[$0]) }) else { return 0 }
         var moved = 0

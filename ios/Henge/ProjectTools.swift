@@ -305,16 +305,16 @@ extension ProjectTools {
     Test each on a small input, and list it in Toolkit/README.md with what it does and lacks: read that file first in a new project. Libraries many projects use go in Toolkit/lib and Toolkit/include.
 
     CHANGING HENGE ITSELF. Only for what a tool cannot do (a Mac call missing from the loader, a new tool for Google Antigravity, Henge's screens). iOS does not let a running app change its own signed code, so a change is a new IPA. \
-    If the projects folder has Henge-source, `build` makes Henge.ipa from it here (read its CLAUDE.md): make the smallest change, show the user the difference, put a higher CFBundleVersion in its henge-project.json's info, build; they sign it and install it over Henge, \
+    If the projects folder has Henge-source, `build` makes Henge.ipa from it here (read its GEMINI.md): make the smallest change, show the user the difference, put a higher CFBundleVersion in its henge-project.json's info, build; they sign it and install it over Henge, \
     with the IPA they have now at hand to go back to. If it does not have it: github_download the user's fork (ask which branch), change it, and with their agreement github_save it to a branch of its own, not main; \
     they start "Build Henge IPA" for that branch in GitHub's Actions (it makes a public release). Say what was not tested.
 
     STARTING A PROJECT. A new folder of the projects folder (leave others alone): ask what it should do only if that is not clear, write henge-project.json or use the Xcode project it has, \
-    get the smallest version to build, then add. Keep CLAUDE.md in it: what is done, what is next, the build command. Tell the user the IPA's name; they sign it.
+    get the smallest version to build, then add. Keep GEMINI.md in it: what is done, what is next, the build command. Tell the user the IPA's name; they sign it.
 
     BUILT ON GITHUB SO FAR (Actions). Get the repository into a new folder and read .github/workflows. Say of each step what it does and whether it can run here: checkout = git clone or \
     github_download; brew/apt tools = those here; Xcode = xcodebuild here; caches, artifacts, signing and uploads are not needed. Libraries it downloads ready-made for a Mac or the simulator \
-    do not link: build their source. What a step makes from the user's own files stays on the phone. Then write the local steps down in CLAUDE.md and build here from then on; no pushes to start a build.
+    do not link: build their source. What a step makes from the user's own files stays on the phone. Then write the local steps down in GEMINI.md and build here from then on; no pushes to start a build.
 
     TEST HERE FIRST. The user would rather not install an IPA for each change: make one for them only when they ask or the work is done. Until then: build, run_program (the app's own code in Henge, without its window), drive it with program_command, read its output and any pictures it writes, \
     fix, repeat. For flicker have the program write every frame of a stretch as PNG, PPM, BMP or raw RGBA (--size WxH), run framecheck -o worst.png FOLDER \
@@ -335,7 +335,7 @@ extension ProjectTools {
 
     PORTING A DECOMP. 1 github_download it. 2 Read its README, build files and asset steps; say what the user must supply (their own copy of the game; never look for one online). \
     3 Find what it needs from its platform (graphics, sound, input, files, 32-bit assumptions) and whether someone's PC port exists to start from. 4 Build the portable part as a "tool" first, \
-    get it to run here headless and check it, then add the iPhone shell. 5 Keep notes in the project's CLAUDE.md. Copyrighted assets stay on the phone, outside github_save.
+    get it to run here headless and check it, then add the iPhone shell. 5 Keep notes in the project's GEMINI.md. Copyrighted assets stay on the phone, outside github_save.
     """
 }
 

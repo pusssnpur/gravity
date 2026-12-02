@@ -47,14 +47,14 @@ struct HengeApp: App {
 }
 
 struct RootView: View {
-    enum Tab: Hashable { case macs, claude, chat, dev, install, settings }
+    enum Tab: Hashable { case macs, antigravity, chat, dev, install, settings }
     static let showDevKey = "henge.showDevTab"
 
     @ObservedObject private var machines = Machines.shared
     @ObservedObject private var jit = JITCoordinator.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var running: VirtualMac?
-    @State private var tab = Tab.claude
+    @State private var tab = Tab.antigravity
     @AppStorage(DeskAppearance.key) private var appearance = DeskAppearance.system
     @AppStorage(RootView.showDevKey) private var showDevTab = true
     @State private var chatLink: ChatLink?
@@ -62,9 +62,9 @@ struct RootView: View {
     var body: some View {
         ZStack {
             TabView(selection: $tab) {
-                ClaudeTabView()
+                AntigravityTabView()
                     .tabItem { Label("Google Antigravity", systemImage: "terminal") }
-                    .tag(Tab.claude)
+                    .tag(Tab.antigravity)
                 ChatTabView()
                     .tabItem { Label("Chat", systemImage: "bubble.left.and.bubble.right") }
                     .tag(Tab.chat)
@@ -115,7 +115,7 @@ struct RootView: View {
             }
         }
         .onChange(of: jit.attachGeneration) { _ in JITBootstrap.prewarm() } // the built-in helper attached
-        .onChange(of: showDevTab) { on in if !on && tab == .dev { tab = .claude } }
+        .onChange(of: showDevTab) { on in if !on && tab == .dev { tab = .antigravity } }
         .onReceive(NotificationCenter.default.publisher(for: ChatLink.notice)) { note in
             chatLink = note.userInfo?["link"] as? ChatLink
         }

@@ -34,12 +34,9 @@ struct MacApp: Identifiable, Hashable {
     }
 
     var canRun: Bool { kind == Int32(HENGE_TL_PROGRAM.rawValue) }
-    var isClaudeCLI: Bool {
-        (executable as NSString).lastPathComponent.lowercased().hasPrefix("claude")
-    }
     var isAgentCLI: Bool {
         let n = (executable as NSString).lastPathComponent.lowercased()
-        return n.hasPrefix("antigravity") || n == "agy" || n.hasPrefix("claude")
+        return n.hasPrefix("antigravity") || n == "agy"
     }
     /// An AppKit app opens against Henge's own AppKit (experimental: browsers built on Chromium are what it is made for).
     var canOpenWindowed: Bool { kind == Int32(HENGE_TL_APPKIT.rawValue) && arm64 }

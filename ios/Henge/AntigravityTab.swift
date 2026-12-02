@@ -34,7 +34,7 @@ private struct TabButtonStyle: ButtonStyle {
 }
 
 /// The Google Antigravity tab: opens the Google Antigravity terminal straight away, and sends screenshots to it.
-struct ClaudeTabView: View {
+struct AntigravityTabView: View {
     @ObservedObject private var store = MacAppsStore.shared
     @ObservedObject private var session = TerminalSession.shared
     @ObservedObject private var jit = JITCoordinator.shared
@@ -42,10 +42,8 @@ struct ClaudeTabView: View {
     @State private var jitReady = JITBootstrap.ready
     @AppStorage("terminal.arguments") private var arguments = ""
 
-    private var claude: MacApp? {
-        store.apps.filter { $0.canRun && $0.isAgentCLI }
-            .sorted { !$0.isClaudeCLI && $1.isClaudeCLI }
-            .first
+    private var antigravity: MacApp? {
+        store.apps.first { $0.canRun && $0.isAgentCLI }
     }
 
     private var blocked: Bool { !session.started && henge_tl_ran_program() != 0 }
@@ -64,7 +62,7 @@ struct ClaudeTabView: View {
         VStack(spacing: 0) {
             StatusRow(name: "JIT", value: jitReady ? "On" : "Off", color: jitReady ? Desk.good : Desk.bad)
             Divider().padding(.leading, 34)
-            StatusRow(name: "Google Antigravity", value: claude != nil ? "Installed" : "Not installed", color: claude != nil ? Desk.good : Desk.warn)
+            StatusRow(name: "Google Antigravity", value: antigravity != nil ? "Installed" : "Not installed", color: antigravity != nil ? Desk.good : Desk.warn)
             Divider().padding(.leading, 34)
             StatusRow(name: "Session", value: session.started ? "Running" : "Not started", color: session.started ? Desk.accent : Desk.faint)
         }
@@ -122,7 +120,7 @@ struct ClaudeTabView: View {
                     header
                     status
                     if !jitReady { jitWarning }
-                    if let app = claude {
+                    if let app = antigravity {
                         VStack(spacing: 10) {
                             Button {
                                 showTerminal = true

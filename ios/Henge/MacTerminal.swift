@@ -165,7 +165,7 @@ final class TerminalSession: ObservableObject {
         try? "globalThis.SharedArrayBuffer ??= ArrayBuffer;\n".write(to: pre, atomically: true, encoding: .utf8)
         var env = ["HOME=\(Self.home.path)", "TMPDIR=\(tmp)", "TERM=xterm-256color", "COLORTERM=truecolor",
                    "LANG=en_US.UTF-8", "SHELL=/henge/bin/bash", "PATH=/henge/bin:/usr/bin:/bin", "USER=mobile"]
-        env += ["BUN_JSC_useJIT=0", "BUN_OPTIONS=--preload=\(pre.path)", "CLAUDE_CODE_TMPDIR=\(tmp)", "DISABLE_AUTOUPDATER=1"]
+        env += ["BUN_JSC_useJIT=0", "BUN_OPTIONS=--preload=\(pre.path)", "DISABLE_AUTOUPDATER=1"]
         var args = arguments.split(separator: " ").map(String.init)
         let projects = ProjectTools.projects(in: Self.projects)
         // Files > Henge > Shared, the folder a Mac mounts, is the terminal's too.
@@ -183,7 +183,6 @@ final class TerminalSession: ObservableObject {
                 env.append(s.export())
                 let config = Self.home.appendingPathComponent("henge-tools.json")
                 s.writeConfig(to: config, github: GitHubToken.read())
-                if app.isClaudeCLI { args += ["--mcp-config", config.path] }
                 env += ["MCP_TOOL_TIMEOUT=1800000", "MCP_TIMEOUT=60000"]
                 server = s
                 // In the background iOS takes the port away; it is opened again before the program asks.

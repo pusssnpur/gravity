@@ -219,7 +219,7 @@ static int proc_spawn(pid_t *pid, const char *path, const posix_spawn_file_actio
     static unsigned next;
     const char *base = path ? strrchr(path, '/') : NULL;
     base = base ? base + 1 : path;
-    if (!path || !argv || !strncmp(base, "antigravity", 11) || !strcmp(base, "agy") || !strncmp(base, "claude", 6) || (g_argv && !strcmp(path, g_argv[0])) || !tl_tool_exists(path)) return -1;
+    if (!path || !argv || !strncmp(base, "antigravity", 11) || !strcmp(base, "agy") || (g_argv && !strcmp(path, g_argv[0])) || !tl_tool_exists(path)) return -1;
     pthread_once(&room_once, give_room);
     struct Proc *p = NULL;
     pthread_mutex_lock(&procs_lock);
@@ -282,14 +282,6 @@ static pid_t term_wait4(pid_t pid, int *status, int options, struct rusage *ru) 
         if (!code) return errno = ECHILD, -1;
         if (status) *status = (code - 1) << 8;
         fprintf(stderr, "henge: term: security: told it ended (%d)\n", pid - SECURITY_PID);
-        if (code - 1 != NOT_FOUND)
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
-                char file[PATH_MAX];
-                struct stat st;
-                snprintf(file, sizeof file, "%s/.claude/.credentials.json", getenv("HOME") ? getenv("HOME") : "");
-                if (stat(file, &st)) fprintf(stderr, "henge: term: no private sign-in file: %s\n", strerror(errno));
-                else fprintf(stderr, "henge: term: private sign-in file: %lld bytes\n", (long long)st.st_size);
-            });
         if (ru) memset(ru, 0, sizeof *ru);
         return pid;
     }
