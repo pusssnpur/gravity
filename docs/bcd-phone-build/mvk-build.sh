@@ -1,4 +1,4 @@
-# Set DOCS to the Documents folder of your Foundry app first.
+# Set DOCS to the Documents folder of your Gravity app first.
 : "${DOCS:?set DOCS to your app Documents folder}"
 # Setup, version stamp, then compile MoltenVK with one job.
 sh $DOCS/Shared/mvk-cmake-configure.sh > $DOCS/Shared/mvk-cmake-configure.txt 2>&1

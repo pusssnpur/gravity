@@ -1,10 +1,10 @@
 # A coding terminal on the iPhone, without macOS
 
 Henge's **Mac Apps** runs Mac programs through its own loader, with no virtual Mac started. This adds a **terminal** to
-it, and a **toolchain that runs in the same process**: a command-line coding program (Claude Code is the one tried) can
+it, and a **toolchain that runs in the same process**: a command-line coding program (Google Antigravity is the one tried) can
 edit a project, compile it, link it into an iPhone app, run it without a window and read what it did, all on the phone.
 
-- **No macOS, no virtual machine, no remote computer** for the building. (Claude Code itself still talks to its service.)
+- **No macOS, no virtual machine, no remote computer** for the building. (Google Antigravity itself still talks to its service.)
 - **Off by default**: Henge › Settings › **Mac apps without macOS**.
 - **Nothing in `core/`**: the engine, the virtual Mac and Linux machines run as before.
 
@@ -13,15 +13,15 @@ terminal and toolchain were added by Tomba247.
 
 ## What it is for
 
-The usual way to make an iPhone app with Claude and no Mac is Claude with **GitHub Actions**: each try is a commit, a
+The usual way to make an iPhone app with Google Antigravity and no Mac is Google Antigravity with **GitHub Actions**: each try is a commit, a
 push, a wait for a cloud Mac, then reading its log or downloading an IPA to sign and install. A missing semicolon costs
 a whole round.
 
-Here the compiler is **on the phone, beside Claude**. It compiles, reads the errors, fixes them and runs code without a
-window before anything is pushed or installed. So it takes **fewer test builds than going through Claude and GitHub
+Here the compiler is **on the phone, beside Google Antigravity**. It compiles, reads the errors, fixes them and runs code without a
+window before anything is pushed or installed. So it takes **fewer test builds than going through Google Antigravity and GitHub
 Actions**:
 
-| | Claude + GitHub Actions | This terminal |
+| | Google Antigravity + GitHub Actions | This terminal |
 |---|---|---|
 | A compile error | Found after a push and a cloud build | Found on the phone, in the same conversation |
 | Build after a small change | A new cloud machine, often from nothing | Only the changed files |
@@ -61,7 +61,7 @@ program you want in the terminal.
    No release of this fork contains them.
 2. **Put it on the phone**: the folder goes in Files › On My iPhone › Henge › **Projects** › **Toolchain**.
 3. **Turn on** Settings › **Mac apps without macOS**.
-4. **Bring in the program** (Mac Apps): a program, an `.app`, or a `.dmg`, also one left in Files › Henge › Mac Apps. For Claude
+4. **Bring in the program** (Mac Apps): a program, an `.app`, or a `.dmg`, also one left in Files › Henge › Mac Apps. For Google Antigravity
    Code, its macOS arm64 program file by itself (the `claude` in Anthropic's macOS download). It is not included: it is
    Anthropic's, under its own licence.
 5. **Open in a Terminal.** Sign in the way the program asks; that is between you and it.
@@ -79,7 +79,7 @@ One program runs per launch. Quit Henge to run another, or to start a Mac.
  │        │ keystrokes / output over a socketpair                           │
  │ henge-tl-term.c                a pretend tty, spawn, wait and keychain   │
  │        │                                                                 │
- │ Claude Code (Mach-O, arm64)    loaded by tl/, its JavaScript interpreted │
+ │ Google Antigravity (Mach-O, arm64)    loaded by tl/, its JavaScript interpreted │
  │        │ MCP over HTTP, 127.0.0.1 only, secret made at each launch       │
  │ ToolServer                     build · run_command · search · …          │
  │        │                                                                 │
@@ -110,12 +110,12 @@ rows, so a link across several rows opens and copies whole.
 - **Keys** a phone keyboard lacks (Esc, Tab, Control, arrows) are in a row that scrolls, with Hide always in reach.
 - **Web pages** a program wants opened are asked about first.
 
-Claude Code is a Bun program. Bun's JavaScript JIT is turned off and the interpreter runs.
+Google Antigravity is a Bun program. Bun's JavaScript JIT is turned off and the interpreter runs.
 
 ### Saving a sign-in
 
-On a Mac, Claude Code keeps its sign-in by running `/usr/bin/security`. iOS has no such program, and an app cannot start
-one. Henge's answer is a `security` that holds no items and refuses to add any, with the real tool's exit codes. Claude
+On a Mac, Google Antigravity keeps its sign-in by running `/usr/bin/security`. iOS has no such program, and an app cannot start
+one. Henge's answer is a `security` that holds no items and refuses to add any, with the real tool's exit codes. Google Antigravity
 Code then uses its own fallback, a private file (mode 0600) in Henge's Application Support. Henge never reads it; its log
 records that each step happened and never an argument.
 
@@ -139,7 +139,7 @@ others. The parts of a pipe run one after the other. `tools/phone-kit/devtools.p
 (`grep`, `sed`, `awk`, `find`, `diff`, `patch`, `make`, `tar`, `curl`, `jq`…): Python versions with the common options.
 
 The program in the terminal may start these too: a shell it starts gets a made-up process number, and its ends, waits,
-kills and `kqueue` watches are answered. **Claude Code's own Bash tool works this way.** Any other program is refused.
+kills and `kqueue` watches are answered. **Google Antigravity's own Bash tool works this way.** Any other program is refused.
 
 ### Address space
 
@@ -232,7 +232,7 @@ sandboxed from Henge**: run only source you trust, and look before allowing a co
 | clang 21, the shell, Python 3.15 | Reported working on that iPhone by the coding program in it |
 | A sample app built to an IPA | Reported on that iPhone: first build 28.7 s |
 | `run_program` | It ran and ended with 0 on that iPhone with nothing in its output. Swift's `print` went elsewhere: fixed, checked on a Mac |
-| Claude Code's Bash tool, the developer tools, `python3 -I` | On a Mac, in the same loader under iOS's rules; not checked on an iPhone |
+| Google Antigravity's Bash tool, the developer tools, `python3 -I` | On a Mac, in the same loader under iOS's rules; not checked on an iPhone |
 | The tool server after iOS closed it in the background | Checked on a Mac by closing its port; not checked on an iPhone |
 | Swift, CMake, Ninja | On a Mac, in the same loader under iOS's rules; not checked on an iPhone |
 | `download`, `github_download`, `github_save` | **Not tried against GitHub yet** |

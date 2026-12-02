@@ -25,7 +25,7 @@ final class ProjectBuilder {
         var app: String
         var ipa: String
         var run: Run?
-        // Of a project Claude described (ProjectMaker):
+        // Of a project Google Antigravity described (ProjectMaker):
         var swift: Swift?
         /// Run first, one after another.
         var commands: [String]?
@@ -75,7 +75,7 @@ final class ProjectBuilder {
     }
     func full(_ path: String) -> String { path.hasPrefix("/") ? path : root.path + "/" + path }
     private func expand(_ arg: String) -> String { arg.replacingOccurrences(of: "$KIT", with: root.path) }
-    /// Whether a folder is a project, described by Claude or made as a kit.
+    /// Whether a folder is a project, described by Google Antigravity or made as a kit.
     static func isProject(_ root: URL) -> Bool {
         ["henge-build.json", ProjectMaker.file].contains { FileManager.default.fileExists(atPath: root.appendingPathComponent($0).path) }
     }

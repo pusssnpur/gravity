@@ -1055,7 +1055,7 @@ final class ChatModel: ObservableObject {
 
 // MARK: - Screens
 
-/// Pure black and the Claude terminal's colors.
+/// Pure black and the Google Antigravity terminal's colors.
 enum Oled {
     static let page = Color.black
     static let bar = LinearGradient(colors: [Color(white: 0.16), Color(white: 0.10)], startPoint: .top, endPoint: .bottom)
@@ -1070,7 +1070,7 @@ enum Oled {
     static func mono(_ size: CGFloat = 14, _ weight: Font.Weight = .regular) -> Font { .system(size: size, weight: weight, design: .monospaced) }
 }
 
-/// The Chat tab: opens the chat as a Mac window that can be hidden and brought back, like the Claude terminal.
+/// The Chat tab: opens the chat as a Mac window that can be hidden and brought back, like the Google Antigravity terminal.
 struct ChatTabView: View {
     @ObservedObject private var chat = ChatModel.shared
     @AppStorage(ChatPrefs.urlKey) private var baseURL = ChatPrefs.homeURL
@@ -1232,12 +1232,12 @@ struct ChatWindow: View {
         }
     }
 
-    /// The box Claude Code greets you with.
+    /// The box Google Antigravity greets you with.
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Text("✻").font(Oled.mono(16, .bold)).foregroundStyle(Oled.orange)
-                Text("Welcome to Foundry Chat").font(Oled.mono(15, .bold)).foregroundStyle(Oled.text)
+                Text("Welcome to Gravity Chat").font(Oled.mono(15, .bold)).foregroundStyle(Oled.text)
             }
             Text(baseURL.isEmpty ? "No server set yet." : "Server: \(URL(string: baseURL)?.host ?? baseURL)")
                 .font(Oled.mono(13)).foregroundStyle(Oled.dim)
@@ -1415,7 +1415,7 @@ struct ChatWindow: View {
     }
 }
 
-/// One message, the way Claude Code prints them: "> " for yours, an orange dot for the answer.
+/// One message, the way Google Antigravity prints them: "> " for yours, an orange dot for the answer.
 struct ChatBubble: View, Equatable {
     let line: ChatLine
     let showThinking: Bool

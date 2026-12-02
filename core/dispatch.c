@@ -358,7 +358,7 @@ static HvBlock *alloc_block_in_seg(HvMachine *m, uint32_t seg) {
 }
 
 /* HV_REVIVE. A write to a page that holds code drops every block of the page (hv_invalidate_code), and a JIT in the
-   guest writes new functions next to running ones all the time: on the phone (2026-11-23, macOS 27.2 with Claude
+   guest writes new functions next to running ones all the time: on the phone (2026-11-23, macOS 27.2 with Google Antigravity
    Desktop open) 215 pages a second, and two thirds or more of all translations were of blocks made before from the
    same instructions. A dropped block stays in the hash, stale, until its segment of the code cache is taken back.
    So before translating, look for a stale block of this VA, PA and flags whose instructions still sum to what it

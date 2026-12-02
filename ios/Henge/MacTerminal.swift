@@ -38,13 +38,13 @@ final class TerminalSession: ObservableObject {
         }
     }
 
-    /// The program is at work: it drew something a short while ago (Claude Code's progress line moves the whole time it
+    /// The program is at work: it drew something a short while ago (Google Antigravity's progress line moves the whole time it
     /// works, and stands still while it waits for the person), or a tool it called has not answered yet. KeepAlive asks.
     var working: Bool {
         lock.lock()
         let recent = ProcessInfo.processInfo.systemUptime - lastOutput < 45, over = ended
         lock.unlock()
-        guard started, !over, !ProgramRunner.active, let server else { return false } // Claude's only: others may draw on and on
+        guard started, !over, !ProgramRunner.active, let server else { return false } // Google Antigravity's only: others may draw on and on
         if server.busy { return true }
         // A screen that only moves (no network, a status line) is not worth the battery for longer than this.
         if let left, ProcessInfo.processInfo.systemUptime - max(left, server.called) > 3600 { return false }
@@ -98,7 +98,7 @@ final class TerminalSession: ObservableObject {
     static var projects: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Projects", isDirectory: true)
     }
-    /// Their home folder, out of Files' sight: Claude Code keeps its sign-in there.
+    /// Their home folder, out of Files' sight: Google Antigravity keeps its sign-in there.
     static var home: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Terminal Home", isDirectory: true)
     }
@@ -160,7 +160,7 @@ final class TerminalSession: ObservableObject {
         try? fm.createDirectory(at: Self.projects, withIntermediateDirectories: true)
         try? fm.createDirectory(at: Self.home, withIntermediateDirectories: true)
         let tmp = fm.temporaryDirectory.path
-        // What Bun programs (Claude Code) need where no code may be generated: no JIT, and a SharedArrayBuffer.
+        // What Bun programs (Google Antigravity) need where no code may be generated: no JIT, and a SharedArrayBuffer.
         let pre = fm.temporaryDirectory.appendingPathComponent("terminal-preload.js")
         try? "globalThis.SharedArrayBuffer ??= ArrayBuffer;\n".write(to: pre, atomically: true, encoding: .utf8)
         var env = ["HOME=\(Self.home.path)", "TMPDIR=\(tmp)", "TERM=xterm-256color", "COLORTERM=truecolor",
@@ -213,7 +213,7 @@ final class TerminalSession: ObservableObject {
             }, { code in
                 HengeLog.log("macapps", "terminal: the program ended with \(code)")
                 TerminalSession.shared.hasEnded()
-                DispatchQueue.main.async { TerminalSession.shared.status = "Ended (\(code)). Quit Foundry to run it again." }
+                DispatchQueue.main.async { TerminalSession.shared.status = "Ended (\(code)). Quit Gravity to run it again." }
             }, &err, err.count)
             let why = String(cString: err)
             if rc != 0 { HengeLog.log("macapps", "terminal: could not start \(name): \(why)") }
@@ -912,7 +912,7 @@ struct MacTerminalView: View {
                             .foregroundStyle(jitReady ? Color(red: 0.19, green: 1, blue: 0.59) : Color(red: 1, green: 0.48, blue: 0.44))
                             .padding(.horizontal, 6).frame(height: 24)
                             .overlay(Rectangle().strokeBorder((jitReady ? Color(red: 0.19, green: 1, blue: 0.59) : Color(red: 1, green: 0.48, blue: 0.44)).opacity(0.6), lineWidth: 1))
-                        // Screenshots from Photos: saved, and their paths typed into Claude's prompt.
+                        // Screenshots from Photos: saved, and their paths typed into Google Antigravity's prompt.
                         ScreenshotPicker { tool("photo") }.buttonStyle(.plain).accessibilityLabel("Send screenshots")
                         // Files (logs, text, PDFs…): copied to Projects/Attachments, paths typed into the prompt.
                         FilePicker { tool("paperclip") }.buttonStyle(.plain).accessibilityLabel("Send files")
@@ -932,7 +932,7 @@ struct MacTerminalView: View {
                     .padding(.horizontal, 10).padding(.vertical, 4).background(Color(white: 0.10))
             }
             TerminalRepresentable()
-            // Answer Claude's questions without the keyboard: arrows pick, return accepts.
+            // Answer Google Antigravity's questions without the keyboard: arrows pick, return accepts.
             if !keyboardUp {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {

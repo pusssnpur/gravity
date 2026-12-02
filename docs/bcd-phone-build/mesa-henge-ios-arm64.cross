@@ -1,4 +1,4 @@
-# Replace every /DOCS below with the Documents folder of your Foundry app.
+# Replace every /DOCS below with the Documents folder of your Gravity app.
 # Copyright 2026 Connor Gow. This file was taken from https://github.com/willfaust/Madeira (pull request #462)
 # under GPL-3.0-or-later. See THIRD-PARTY-NOTICES.md.
 # Meson cross file for iOS arm64 (device). /DOCS/Projects/Toolchain/sdk/iPhoneOS.sdk is filled in by build.sh.

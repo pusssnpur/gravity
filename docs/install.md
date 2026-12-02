@@ -14,7 +14,7 @@ These builds are tried on an iPhone 18 Pro Max with iOS 27.0.1.
 5. Choose what to run:
    - **macOS**: the Install tab. Keep about 43 GB free, Henge open and the device charging.
    - **Linux**: see "Running a Linux machine" below.
-   - **Claude Code and the toolchain**: turn on Settings › **Mac apps without macOS**, then follow the steps in "A coding
+   - **Google Antigravity and the toolchain**: turn on Settings › **Mac apps without macOS**, then follow the steps in "A coding
      terminal" below.
 
 ## Recommended settings

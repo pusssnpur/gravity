@@ -2,12 +2,12 @@ import SwiftUI
 import UIKit
 import PhotosUI
 
-/// Pictures for Claude Code: saved as files in Projects/Screenshots (seen in Files), then their paths typed into the terminal
-/// (without return), so Claude reads them and the person can add a question first.
+/// Pictures for Google Antigravity: saved as files in Projects/Screenshots (seen in Files), then their paths typed into the terminal
+/// (without return), so Google Antigravity reads them and the person can add a question first.
 enum Screenshots {
     static var folder: URL { TerminalSession.projects.appendingPathComponent("Screenshots", isDirectory: true) }
 
-    /// Long side at most 1568 points (what Claude looks at anyway), JPEG 0.85: small, and text stays readable.
+    /// Long side at most 1568 points (what Google Antigravity looks at anyway), JPEG 0.85: small, and text stays readable.
     static func jpeg(from data: Data) -> Data? {
         guard let image = UIImage(data: data) else { return nil }
         let s = image.size
@@ -39,7 +39,7 @@ enum Screenshots {
         return (paths, failed)
     }
 
-    /// Types the paths into Claude's prompt, each followed by a space, without pressing return.
+    /// Types the paths into Google Antigravity's prompt, each followed by a space, without pressing return.
     @MainActor static func send(_ items: [PhotosPickerItem]) async {
         guard !items.isEmpty else { return }
         let session = TerminalSession.shared
@@ -53,7 +53,7 @@ enum Screenshots {
     }
 }
 
-/// The photo button: pick up to 6 screenshots and they land in Claude's prompt.
+/// The photo button: pick up to 6 screenshots and they land in Google Antigravity's prompt.
 struct ScreenshotPicker<Label: View>: View {
     @ViewBuilder var label: () -> Label
     var onPicked: () -> Void = {}

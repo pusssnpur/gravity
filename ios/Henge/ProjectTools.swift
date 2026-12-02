@@ -12,7 +12,7 @@ final class Shell {
 
     private func start(_ argv: [String], in folder: URL, timeout: Int) -> (code: Int32, output: String) {
         guard FileManager.default.fileExists(atPath: tools.appendingPathComponent("bin/sh").path) else {
-            return (127, "There is no toolchain: Files > Foundry > Projects needs the Toolchain folder.")
+            return (127, "There is no toolchain: Files > Gravity > Projects needs the Toolchain folder.")
         }
         ProjectMaker.prepare(tools)
         let cwd = folder.resolvingSymlinksInPath().path
@@ -304,7 +304,7 @@ extension ProjectTools {
     Names already here come first: choose a new one. Prefer building an existing open-source tool from its source (keep its license beside it, source in Toolkit/src); else write the part that is needed. \
     Test each on a small input, and list it in Toolkit/README.md with what it does and lacks: read that file first in a new project. Libraries many projects use go in Toolkit/lib and Toolkit/include.
 
-    CHANGING HENGE ITSELF. Only for what a tool cannot do (a Mac call missing from the loader, a new tool for Claude, Henge's screens). iOS does not let a running app change its own signed code, so a change is a new IPA. \
+    CHANGING HENGE ITSELF. Only for what a tool cannot do (a Mac call missing from the loader, a new tool for Google Antigravity, Henge's screens). iOS does not let a running app change its own signed code, so a change is a new IPA. \
     If the projects folder has Henge-source, `build` makes Henge.ipa from it here (read its CLAUDE.md): make the smallest change, show the user the difference, put a higher CFBundleVersion in its henge-project.json's info, build; they sign it and install it over Henge, \
     with the IPA they have now at hand to go back to. If it does not have it: github_download the user's fork (ask which branch), change it, and with their agreement github_save it to a branch of its own, not main; \
     they start "Build Henge IPA" for that branch in GitHub's Actions (it makes a public release). Say what was not tested.

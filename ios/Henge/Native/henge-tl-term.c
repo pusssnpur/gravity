@@ -101,7 +101,7 @@ static void term_exit(int code) {
     }
 }
 /* /usr/bin/security, the Mac's keychain tool, which iOS has not: it runs, finds nothing and can save nothing, so a
-   program (Claude Code) keeps its sign-in in its own private file instead. Refusing to start it says only "try again
+   program (Google Antigravity) keeps its sign-in in its own private file instead. Refusing to start it says only "try again
    later". The "process" has ended when it is returned; the kernel knows no such pid, so a watch on it fails at once
    and the program asks wait4. */
 enum { SECURITY_PID = 0x40000000, SECURITY_PIDS = 4096, NOT_FOUND = 44 };
@@ -191,7 +191,7 @@ static char **env_for_tool(char *const *base) {
     return v;
 }
 
-/* The toolchain's tools, when the program starts them (Claude Code's Bash tool starts a shell). */
+/* The toolchain's tools, when the program starts them (Google Antigravity's Bash tool starts a shell). */
 enum { PROC_PID = SECURITY_PID + SECURITY_PIDS, PROCS = 256, WATCHES = 4 };
 typedef struct Watch { int kq, is64; struct kevent e; struct kevent64_s e64; } Watch;
 static struct Proc { int used, done, status; unsigned serial; pid_t tool; int nwatch; Watch watch[WATCHES]; } procs[PROCS];
@@ -323,7 +323,7 @@ static int term_spawn(pid_t *pid, const char *path, const posix_spawn_file_actio
 #define SHELL_PATH "/henge/bin/bash" /* the toolchain's sh */
 #define BIN_DIR "/henge/bin/"
 /* Any tool Henge has (git, clang, python3, grep...) is there too: a program that checks its PATH before starting one
-   (Bun's which, as Claude Code does for git) would otherwise think it missing and never start it. */
+   (Bun's which, as Google Antigravity does for git) would otherwise think it missing and never start it. */
 static int is_bin_tool(const char *path) {
     if (strncmp(path, BIN_DIR, sizeof BIN_DIR - 1)) return 0;
     const char *name = path + sizeof BIN_DIR - 1;

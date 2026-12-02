@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Files for Claude Code (logs, text, PDFs, anything): copied from the Files picker into Projects/Attachments
+/// Files for Google Antigravity (logs, text, PDFs, anything): copied from the Files picker into Projects/Attachments
 /// (seen in Files), then their paths typed into the terminal without return, like Screenshots.
 enum Attachments {
     static var folder: URL { TerminalSession.projects.appendingPathComponent("Attachments", isDirectory: true) }
@@ -95,7 +95,7 @@ final class DocPicker: NSObject, UIDocumentPickerDelegate {
     }
 }
 
-/// The paperclip button: pick files (logs, text, PDFs…) in the Files picker and they land in Claude's prompt.
+/// The paperclip button: pick files (logs, text, PDFs…) in the Files picker and they land in Google Antigravity's prompt.
 struct FilePicker<Label: View>: View {
     @ViewBuilder var label: () -> Label
     var onPicked: () -> Void = {}

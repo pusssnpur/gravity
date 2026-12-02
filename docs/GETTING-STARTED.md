@@ -1,7 +1,7 @@
-# Getting started with Foundry
+# Getting started with Gravity
 
-Foundry lets you build and port apps **on your iPhone**, with Claude Code doing most of the work.
-You describe what you want ("port this game to iPhone"), Claude writes the code, builds it
+Gravity lets you build and port apps **on your iPhone**, with Google Antigravity doing most of the work.
+You describe what you want ("port this game to iPhone"), Google Antigravity writes the code, builds it
 right on the phone and fixes the errors. No Mac needed once the toolchain is set up.
 
 This page is for beginners. You do not need to know C, Swift or build systems to start.
@@ -12,28 +12,28 @@ This page is for beginners. You do not need to know C, Swift or build systems to
 
 - An iPhone or iPad with an **A14 or M1 chip or newer**, on iOS/iPadOS 17 or later.
 - A sideloader: SideStore, AltStore, Feather, FlareStore or similar.
-- A way to turn on **JIT**: StikDebug, TrollStore, or Foundry's own helper on iOS 26 or later.
+- A way to turn on **JIT**: StikDebug, TrollStore, or Gravity's own helper on iOS 26 or later.
 - A Mac with Xcode **once**, to make the toolchain (step 3). No Mac? Use the **macOS VM built into
-  Foundry** instead: install Xcode inside it (see BUILD-YOUR-TOOLCHAIN).
-- **Your own AI.** Foundry comes with no AI account, key or server. Bring one of these:
-  - your own Claude account and the macOS `claude` program from Anthropic's download (not included), or
+  Gravity** instead: install Xcode inside it (see BUILD-YOUR-TOOLCHAIN).
+- **Your own AI.** Gravity comes with no AI account, key or server. Bring one of these:
+  - your own Google Antigravity account and the macOS `claude` program from Anthropic's download (not included), or
   - your own AI server for the **Chat** tab (see "Use your own AI" below).
 - About **8 GB free** storage for the toolchain and your projects.
 
-## 2. Install Foundry
+## 2. Install Gravity
 
-1. Download `Foundry-0.4.0-101.209-unsigned.ipa` from the Releases page.
+1. Download `__PROT_GRAVITY_IPA___2__` from the Releases page.
 2. Install it with your sideloader. If your certificate allows it, add the **increased memory limit** entitlement.
-3. Open Foundry, go to Settings and **set up JIT**. The first screen says **JIT on** when it works.
-   Do this every time you open Foundry. Without JIT, compilers cannot run.
+3. Open Gravity, go to Settings and **set up JIT**. The first screen says **JIT on** when it works.
+   Do this every time you open Gravity. Without JIT, compilers cannot run.
 
 ## 3. Add the toolchain
 
-Foundry needs a folder of compilers (clang, Swift, Python, cmake and more) called the **Toolchain**.
+Gravity needs a folder of compilers (clang, Swift, Python, cmake and more) called the **Toolchain**.
 We cannot ship it, because it contains Apple's iPhone SDK. You make your own once:
 see **[BUILD-YOUR-TOOLCHAIN.md](BUILD-YOUR-TOOLCHAIN.md)**.
 
-When it is done you will have this inside Foundry's Documents folder (Files app > Foundry):
+When it is done you will have this inside Gravity's Documents folder (Files app > Gravity):
 
 ```
 Documents/
@@ -41,27 +41,27 @@ Documents/
   Shared/         files you want to move in or out (IPAs, zips, logs)
 ```
 
-## 4. Start Claude Code
+## 4. Start Google Antigravity
 
 1. Turn on Settings › **Mac apps without macOS**.
-2. Bring in Claude Code: put the macOS arm64 `claude` program file in Files › Foundry › Mac Apps.
+2. Bring in Google Antigravity: put the macOS arm64 `claude` program file in Files › Gravity › Mac Apps.
    It is Anthropic's program, so it is not included.
-3. Open the **Claude** tab and sign in the way it asks.
+3. Open the **Google Antigravity** tab and sign in the way it asks.
 4. Type what you want in plain words. Examples:
    - "Make a hello world iPhone app and build an IPA into Shared."
    - "Download the source of <open-source game> and port it to iPhone."
    - "This build failed, here is the log, fix it."
 
-Claude reads `Projects/CLAUDE.md` and the build notes before each build. Keep those files:
-they are how Claude remembers the phone's quirks between sessions.
+Google Antigravity reads `Projects/CLAUDE.md` and the build notes before each build. Keep those files:
+they are how Google Antigravity remembers the phone's quirks between sessions.
 
 ## Use your own AI
 
-Foundry does not include or pay for any AI. Everything below uses **your own** account or server,
+Gravity does not include or pay for any AI. Everything below uses **your own** account or server,
 and your keys stay on your phone (the Chat key is kept in the iPhone Keychain).
 
-**Claude tab (Claude Code):** sign in with your own Claude account when `claude` asks, or set your
-own API key the way Anthropic's Claude Code docs describe. Your usage is billed to you.
+**Google Antigravity tab (Google Antigravity):** sign in with your own Google Antigravity account when `claude` asks, or set your
+own API key the way Anthropic's Google Antigravity docs describe. Your usage is billed to you.
 
 **Chat tab (any OpenAI-style server):** the Chat tab talks to any server that speaks the
 OpenAI `/v1/chat/completions` API. Open Chat › gear › **Server settings** and fill in:
@@ -80,7 +80,7 @@ and put its address in the hub box.
 ## 5. Get your app out
 
 Builds end as an **unsigned IPA** in `Shared/`. Install it with your sideloader.
-Foundry never signs or installs apps by itself.
+Gravity never signs or installs apps by itself.
 
 ---
 
@@ -88,27 +88,27 @@ Foundry never signs or installs apps by itself.
 
 | If you see | Do this |
 |---|---|
-| A tool exits with code **127** | The phone's code memory is full. **Close and reopen Foundry** (and turn JIT on again). This is normal. |
-| Foundry closes during a build | Reopen it, tell Claude "Foundry crashed during the build". It will resume from where it stopped. |
-| A build hangs in the background | Keep Foundry **on screen** while building. iOS pauses apps in the background. |
-| `./configure` crashes or hangs | Never let configure run test programs. Ask Claude to use the recipes in the build notes. |
+| A tool exits with code **127** | The phone's code memory is full. **Close and reopen Gravity** (and turn JIT on again). This is normal. |
+| Gravity closes during a build | Reopen it, tell Google Antigravity "Gravity crashed during the build". It will resume from where it stopped. |
+| A build hangs in the background | Keep Gravity **on screen** while building. iOS pauses apps in the background. |
+| `./configure` crashes or hangs | Never let configure run test programs. Ask Google Antigravity to use the recipes in the build notes. |
 
-Rules Claude already follows (good to know):
+Rules Google Antigravity already follows (good to know):
 
 - **One job at a time.** Use `make -j1`. Parallel builds run out of memory.
 - **No spaces** in project folder names.
 - Run shell scripts as `nbash script.sh`, not `./script.sh`.
 - Use GNU make by its full path: `Projects/Toolchain/bin-next/gnumake`.
-- A compiled program cannot start another program on the phone. Shims in `tools/foundry/`
+- A compiled program cannot start another program on the phone. Shims in `__PROT_TOOLS_GRAVITY___0__`
   work around the common cases (for example `henge-windres.py`, `readobj_shim.py`).
-- Large downloads: use Foundry's download tool, not `curl` or `git clone` inside a build.
+- Large downloads: use Gravity's download tool, not `curl` or `git clone` inside a build.
 
 ## Where to read more
 
 - [BUILD-NOTES.md](BUILD-NOTES.md): every phone workaround we found, with the reason.
 - [BUILD-YOUR-TOOLCHAIN.md](BUILD-YOUR-TOOLCHAIN.md): how to make the Toolchain folder.
 - [install.md](install.md): more install detail.
-- [mac-apps-terminal.md](mac-apps-terminal.md): how the Claude Code terminal works.
+- [mac-apps-terminal.md](mac-apps-terminal.md): how the Google Antigravity terminal works.
 - [../RELEASES.md](../RELEASES.md): what changed in each version.
 
 Have fun, and share your ports.

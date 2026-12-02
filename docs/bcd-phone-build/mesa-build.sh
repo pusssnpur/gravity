@@ -1,4 +1,4 @@
-# Set DOCS to the Documents folder of your Foundry app first.
+# Set DOCS to the Documents folder of your Gravity app first.
 : "${DOCS:?set DOCS to your app Documents folder}"
 # Mesa 25.0.7 compile, one job.
 export PYTHONPATH=$DOCS/toolchains/mesa-pytools/site

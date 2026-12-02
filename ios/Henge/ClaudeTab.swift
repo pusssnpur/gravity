@@ -33,7 +33,7 @@ private struct TabButtonStyle: ButtonStyle {
     }
 }
 
-/// The Claude tab: opens the Claude Code terminal straight away, and sends screenshots to it.
+/// The Google Antigravity tab: opens the Google Antigravity terminal straight away, and sends screenshots to it.
 struct ClaudeTabView: View {
     @ObservedObject private var store = MacAppsStore.shared
     @ObservedObject private var session = TerminalSession.shared
@@ -50,7 +50,7 @@ struct ClaudeTabView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Claude Code").font(.system(size: 28, weight: .bold)).foregroundStyle(Desk.text)
+            Text("Google Antigravity").font(.system(size: 28, weight: .bold)).foregroundStyle(Desk.text)
             Text(session.started ? "Running. Your session is waiting." : "Code, build and test on this iPhone.")
                 .font(.system(size: 15)).foregroundStyle(Desk.dim)
         }
@@ -62,7 +62,7 @@ struct ClaudeTabView: View {
         VStack(spacing: 0) {
             StatusRow(name: "JIT", value: jitReady ? "On" : "Off", color: jitReady ? Desk.good : Desk.bad)
             Divider().padding(.leading, 34)
-            StatusRow(name: "Claude Code", value: claude != nil ? "Installed" : "Not installed", color: claude != nil ? Desk.good : Desk.warn)
+            StatusRow(name: "Google Antigravity", value: claude != nil ? "Installed" : "Not installed", color: claude != nil ? Desk.good : Desk.warn)
             Divider().padding(.leading, 34)
             StatusRow(name: "Session", value: session.started ? "Running" : "Not started", color: session.started ? Desk.accent : Desk.faint)
         }
@@ -70,12 +70,12 @@ struct ClaudeTabView: View {
         .padding(.bottom, 16)
     }
 
-    /// Only shown while JIT is off, so Claude isn't started without it by mistake.
+    /// Only shown while JIT is off, so Google Antigravity isn't started without it by mistake.
     private var jitWarning: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("JIT is off", systemImage: "exclamationmark.triangle.fill")
                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(Desk.bad)
-            Text(JITBootstrap.lastFailure ?? "Turn JIT on before you open Claude. \(jit.automaticDescription)")
+            Text(JITBootstrap.lastFailure ?? "Turn JIT on before you open Google Antigravity. \(jit.automaticDescription)")
                 .font(.system(size: 14)).foregroundStyle(Desk.dim).fixedSize(horizontal: false, vertical: true)
             Button("Turn on JIT") { jit.enable() }
                 .font(.system(size: 15, weight: .semibold)).foregroundStyle(Desk.accentLight)
@@ -104,11 +104,11 @@ struct ClaudeTabView: View {
             Divider().padding(.leading, 50)
             tip("paperclip", "Files", "Logs, text, PDFs: pick them here or with the paperclip key. Copied to Projects/Attachments and added to your message.")
             Divider().padding(.leading, 50)
-            tip("folder", "Starts in Projects", "Files → Foundry → Projects")
+            tip("folder", "Starts in Projects", "Files → Gravity → Projects")
             Divider().padding(.leading, 50)
-            tip("hammer", "Builds on the phone", "Ask Claude to build an app; the IPA lands in Shared.")
+            tip("hammer", "Builds on the phone", "Ask Google Antigravity to build an app; the IPA lands in Shared.")
             Divider().padding(.leading, 50)
-            tip("arrow.uturn.backward", "Leave and come back", "Closing the terminal keeps Claude running. Tap Show Terminal to return.")
+            tip("arrow.uturn.backward", "Leave and come back", "Closing the terminal keeps Google Antigravity running. Tap Show Terminal to return.")
         }
         .deskCard(radius: 16)
     }
@@ -125,7 +125,7 @@ struct ClaudeTabView: View {
                             Button {
                                 showTerminal = true
                             } label: {
-                                Label(session.started ? "Show Terminal" : "Open Claude",
+                                Label(session.started ? "Show Terminal" : "Open Google Antigravity",
                                       systemImage: session.started ? "terminal" : "play.fill")
                             }
                             .buttonStyle(TabButtonStyle())
@@ -147,9 +147,9 @@ struct ClaudeTabView: View {
                             .buttonStyle(TabButtonStyle(filled: false))
                             .disabled(!session.started)
 
-                            Text(blocked ? "Another program already ran this launch. Quit Foundry and open it again to start Claude."
+                            Text(blocked ? "Another program already ran this launch. Quit Gravity and open it again to start Google Antigravity."
                                  : session.started ? "Screenshots and files go into your message; type your question, then return."
-                                 : "Open Claude first, then send screenshots or files.")
+                                 : "Open Google Antigravity first, then send screenshots or files.")
                                 .font(.system(size: 13)).foregroundStyle(blocked ? Desk.warn : Desk.faint)
                                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
                         }
@@ -158,7 +158,7 @@ struct ClaudeTabView: View {
                         tips
                     } else {
                         VStack(alignment: .leading, spacing: 8) {
-                            Label("Claude Code isn't here yet", systemImage: "shippingbox")
+                            Label("Google Antigravity isn't here yet", systemImage: "shippingbox")
                                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(Desk.text)
                             Text("Bring it in once through Macs → Mac Apps…, then it opens from this tab.")
                                 .font(.system(size: 14)).foregroundStyle(Desk.dim)
@@ -169,7 +169,7 @@ struct ClaudeTabView: View {
                 .padding(.horizontal, 16).padding(.vertical, 12).deskColumn()
             }
             .background(Desk.page)
-            .navigationTitle("Claude")
+            .navigationTitle("Google Antigravity")
             .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { store.reload() }

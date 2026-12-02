@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="FoundryIcon-1024.png" width="120" height="120" alt="Foundry">
+  <img src="__PROT_GRAVITY_ICON___1__" width="120" height="120" alt="Gravity">
 </p>
 
-<h1 align="center">Foundry</h1>
+<h1 align="center">Gravity</h1>
 
 <p align="center">Build iPhone apps on your iPhone.</p>
 
-Foundry is a workshop for building IPAs right on the phone. You talk to
-Claude Code in the Claude tab, and it drives a full toolchain that runs on
+Gravity is a workshop for building IPAs right on the phone. You talk to
+Google Antigravity in the Google Antigravity tab, and it drives a full toolchain that runs on
 the device: clang, Swift, Rust, meson, cmake, GNU make, and the shims we
 wrote to make them work inside an iOS app.
 
-Foundry was used to build Madeira from source, link it, pack the IPA and
+Gravity was used to build Madeira from source, link it, pack the IPA and
 install it — with no Mac.
 
 ## What is inside
 
-- **Claude tab** (first tab) — the Claude Code terminal.
+- **Google Antigravity tab** (first tab) — the Google Antigravity terminal.
 - **Dev mode** (on by default) — runs compilers and build tools inside the app.
 - **Linux machines** — small Linux VMs for tools that need Linux.
 - **Engine** — the Henge engine (JIT, memory, devices). See
@@ -26,23 +26,23 @@ install it — with no Mac.
 ## First steps
 
 **New here?** Start with **[docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)**: install,
-add a toolchain, start Claude Code, build your first IPA. The toolchain is not included
+add a toolchain, start Google Antigravity, build your first IPA. The toolchain is not included
 (it has Apple parts); **[docs/BUILD-YOUR-TOOLCHAIN.md](docs/BUILD-YOUR-TOOLCHAIN.md)**
 shows how to make your own.
 
-**Coming from Henge?** Foundry uses the same package ID as Henge (`com.henge.app`), so it
+**Coming from Henge?** Gravity uses the same package ID as Henge (`com.henge.app`), so it
 installs **over** Henge and keeps all of Henge's files: Toolchain,
 Toolkit, your Linux machines and Macs stay where they are. Nothing needs
 copying.
 
-Claude Code is **not** bundled. If you already had your own `claude`
+Google Antigravity is **not** bundled. If you already had your own `claude`
 program in Henge, it is still there.
 
 If anything goes wrong, reinstall the previous release from the Releases page.
 
 ## Build helpers
 
-`tools/foundry/` holds the shims we made:
+`__PROT_TOOLS_GRAVITY___0__` holds the shims we made:
 
 | File | What it does |
 |---|---|
@@ -57,10 +57,10 @@ All the workarounds are written down in
 
 ## Credits and license
 
-Foundry is built on [Henge](https://github.com/Leviidev/Henge) by
+Gravity is built on [Henge](https://github.com/Leviidev/Henge) by
 **Leviidev**. Henge, its engine and running macOS on iPhone are Leviidev's
-work. Tomba247 made Foundry: the Linux machines, the coding terminal and
-the toolchain for Claude Code.
+work. Tomba247 made Gravity: the Linux machines, the coding terminal and
+the toolchain for Google Antigravity.
 
 GPL-2.0-or-later, like Henge. See [LICENSE](LICENSE). The old Henge readme
 is kept at [docs/README-henge.md](docs/README-henge.md).

@@ -10148,7 +10148,7 @@ def xc_build(folder):
     import json
     port, _, secret = os.environ.get('HENGE_BUILD', '').partition(' ')
     if not secret:
-        raise Fail('Henge\'s builder is not there: this works in Henge\'s terminal with Claude', 1)
+        raise Fail('Henge\'s builder is not there: this works in Henge\'s terminal with Google Antigravity', 1)
     c = http.client.HTTPConnection('127.0.0.1', int(port))
     try:
         c.request('POST', '/mcp', json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'build', 'arguments': {'folder': folder}}}),

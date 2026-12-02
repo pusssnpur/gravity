@@ -1,4 +1,4 @@
-# Set DOCS to the Documents folder of your Foundry app first.
+# Set DOCS to the Documents folder of your Gravity app first.
 : "${DOCS:?set DOCS to your app Documents folder}"
 # Setup-only cmake run for MoltenVK (iPhone), no compiling of MoltenVK itself.
 export CPM_SOURCE_CACHE=$DOCS/toolchains/MoltenVK-cpm-cache

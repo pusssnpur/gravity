@@ -86,7 +86,7 @@
       "UIInterfaceOrientationLandscapeRight"
     ],
     "CFBundleShortVersionString": "0.4.0",
-    "CFBundleDisplayName": "Foundry",
+    "CFBundleDisplayName": "Gravity",
     "UIBackgroundModes": [
       "audio"
     ],
@@ -115,17 +115,17 @@
       "localdevvpn"
     ],
     "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
-    "CFBundleName": "Foundry",
+    "CFBundleName": "Gravity",
     "CFBundlePackageType": "APPL",
-    "NSBluetoothAlwaysUsageDescription": "Foundry reads a Bluetooth mouse to pass it to the Mac.",
+    "NSBluetoothAlwaysUsageDescription": "Gravity reads a Bluetooth mouse to pass it to the Mac.",
     "CADisableMinimumFrameDurationOnPhone": true,
-    "NSLocalNetworkUsageDescription": "Foundry uses the local network to pair with this iPhone for JIT, without a computer.",
+    "NSLocalNetworkUsageDescription": "Gravity uses the local network to pair with this iPhone for JIT, without a computer.",
     "DTPlatformVersion": "27.0",
     "NSBonjourServices": [
       "_remotepairing-pairable-host._tcp",
       "_remotepairing._tcp"
     ],
-    "NSCameraUsageDescription": "Foundry can use the volume buttons as the trackpad's mouse buttons. Receiving those presses needs the camera active; no video is recorded, saved or shown.",
+    "NSCameraUsageDescription": "Gravity can use the volume buttons as the trackpad's mouse buttons. Receiving those presses needs the camera active; no video is recorded, saved or shown.",
     "DTSDKBuild": "24A430",
     "CFBundleDevelopmentRegion": "en",
     "LSRequiresIPhoneOS": true,
@@ -135,7 +135,7 @@
     ],
     "CFBundleExecutable": "Henge",
     "LSSupportsOpeningDocumentsInPlace": true,
-    "NSMicrophoneUsageDescription": "Foundry can give the Mac this device's microphone as its sound input, when you turn that on in Settings. It records only while an app on the Mac is listening.",
+    "NSMicrophoneUsageDescription": "Gravity can give the Mac this device's microphone as its sound input, when you turn that on in Settings. It records only while an app on the Mac is listening.",
     "UISupportedInterfaceOrientations~ipad": [
       "UIInterfaceOrientationPortrait",
       "UIInterfaceOrientationPortraitUpsideDown",
@@ -175,7 +175,7 @@
       2
     ],
     "DTPlatformName": "iphoneos",
-    "HengeBuildCommit": "Foundry, built on the phone (based on Henge by Leviidev)",
+    "HengeBuildCommit": "Gravity, built on the phone (based on Henge by Leviidev)",
     "CFBundleIdentifier": "com.henge.app",
     "MinimumOSVersion": "17.0"
   }

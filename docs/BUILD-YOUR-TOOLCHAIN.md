@@ -1,15 +1,15 @@
 # Build your own Toolchain
 
-Foundry builds code with a folder called `Projects/Toolchain`. We **do not ship it**, because parts
+Gravity builds code with a folder called `Projects/Toolchain`. We **do not ship it**, because parts
 of it belong to Apple (the iPhone SDK, clang and Swift from Xcode) and may not be redistributed.
 You make your own copy from software you are allowed to use. It is for your own use only.
 
 You need a Mac with Xcode **once**, for the Apple parts. Everything else is free and open source.
 
-**No Mac? Use the macOS VM built into Foundry.** Foundry can still run macOS on the phone
-(the engine by Leviidev). Start the macOS VM in Foundry, install Xcode and Homebrew inside it,
+**No Mac? Use the macOS VM built into Gravity.** Gravity can still run macOS on the phone
+(the engine by Leviidev). Start the macOS VM in Gravity, install Xcode and Homebrew inside it,
 and do Step 1 there. It is slower than a real Mac, but it works the same. Then use the VM's
-shared folder to move the finished `Toolchain` folder into Foundry (see Step 2).
+shared folder to move the finished `Toolchain` folder into Gravity (see Step 2).
 
 ---
 
@@ -25,13 +25,13 @@ Projects/Toolchain/
   opt/            bison, m4, flex, llvm (lld), pkgconf                 (step 4)
   share/cmake     cmake modules
   henge.cmake     cmake settings for the phone
-  henge-build-env.sh   environment every build uses (copy from tools/foundry/build-env.sh)
+  henge-build-env.sh   environment every build uses (copy from __PROT_TOOLS_GRAVITY___0__build-env.sh)
   HENGE-BUILD-NOTES.md copy of docs/BUILD-NOTES.md
 ```
 
 Size: about 3 GB.
 
-## Step 1 - On a Mac (or Foundry's macOS VM): make the base folder
+## Step 1 - On a Mac (or Gravity's macOS VM): make the base folder
 
 Needs Xcode and Homebrew (`brew install python cmake ninja`). Set `BREW` to Homebrew's folder:
 
@@ -45,12 +45,12 @@ arm64 parts and builds the small shell `sh` from `sh.c`.
 ## Step 2 - Copy it to the phone
 
 Zip `~/Desktop/Toolchain`, AirDrop it to the phone, and unpack it in the Files app into
-Files › On My iPhone › Foundry › **Projects**, so you get `Projects/Toolchain/bin/clang`.
+Files › On My iPhone › Gravity › **Projects**, so you get `Projects/Toolchain/bin/clang`.
 
 **Used the macOS VM?** Copy `Toolchain` into the VM's shared folder. It shows up in
-Files › On My iPhone › Foundry › **Shared**. Move it from there into **Projects**.
+Files › On My iPhone › Gravity › **Shared**. Move it from there into **Projects**.
 
-Then open Foundry (with JIT on) and in the terminal check:
+Then open Gravity (with JIT on) and in the terminal check:
 
 ```
 Projects/Toolchain/bin/clang --version
@@ -59,7 +59,7 @@ Projects/Toolchain/bin/clang --version
 ## Step 3 - On the phone: build nbash and gnumake
 
 These two are needed for real builds (the built-in shell and make are too limited).
-Ask Claude in Foundry:
+Ask Google Antigravity in Gravity:
 
 > Build nbash from tools/phone-kit/sh.c into Projects/Toolchain/bin-next/nbash, then download
 > GNU make 4.4.1 and build it with tools/phone-kit/gmake/build.sh into bin-next/gnumake.
@@ -77,7 +77,7 @@ Only needed for bigger ports (autotools projects, Windows cross builds):
 | pkgconf 2.3.0 | source tarball, built by hand with cc | hand-written config.h, no configure |
 | standins/bin/sysctl | tiny script | answers `sysctl -n hw.ncpu` |
 
-Ask Claude: "Set up opt/ as in BUILD-YOUR-TOOLCHAIN.md step 4". Big downloads: use Foundry's
+Ask Google Antigravity: "Set up opt/ as in BUILD-YOUR-TOOLCHAIN.md step 4". Big downloads: use Gravity's
 download tool, then unpack with Python (`lzma` + `tarfile`), not `tar` from stdin.
 
 ## Step 5 - Optional extras
@@ -87,11 +87,11 @@ download tool, then unpack with Python (`lzma` + `tarfile`), not `tar` from stdi
   preprocessor on the phone, so use `henge-windres.py` (step 6).
 - **Rust:** download the `stable` channel manifest and the aarch64-apple-darwin parts listed in it
   from static.rust-lang.org. Proc-macros link as macOS, so they need a macOS SDK stub
-  (`macsdk/`). Make it on a Mac with Xcode (or in Foundry's macOS VM): those `.tbd` stubs are Apple's too, so they stay private.
+  (`macsdk/`). Make it on a Mac with Xcode (or in Gravity's macOS VM): those `.tbd` stubs are Apple's too, so they stay private.
 
 ## Step 6 - The helper shims
 
-Copy everything in `tools/foundry/` to `Documents/Shared/`:
+Copy everything in `__PROT_TOOLS_GRAVITY___1__` to `Documents/Shared/`:
 
 | File | What it does |
 |---|---|
@@ -132,7 +132,7 @@ Run it from the Documents folder. Keep this zip to yourself (see the end of this
 nbash -c '. Projects/Toolchain/henge-build-env.sh; echo "int main(){return 0;}" > t.c; cc t.c -o t && echo OK'
 ```
 
-If you see `OK`, ask Claude to build something.
+If you see `OK`, ask Google Antigravity to build something.
 
 ---
 

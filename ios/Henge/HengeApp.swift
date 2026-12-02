@@ -63,7 +63,7 @@ struct RootView: View {
         ZStack {
             TabView(selection: $tab) {
                 ClaudeTabView()
-                    .tabItem { Label("Claude", systemImage: "terminal") }
+                    .tabItem { Label("Google Antigravity", systemImage: "terminal") }
                     .tag(Tab.claude)
                 ChatTabView()
                     .tabItem { Label("Chat", systemImage: "bubble.left.and.bubble.right") }

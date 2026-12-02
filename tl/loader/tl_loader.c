@@ -1763,7 +1763,7 @@ TlImage *tl_image_containing(const void *addr) {
 }
 
 /* ---- crashes of the terminal's program --------------------------------------------------------------------
-   A program here (Claude Code's Bun) installs its own handler for a crash and says only that it crashed, without
+   A program here (Google Antigravity's Bun) installs its own handler for a crash and says only that it crashed, without
    where, so a crash in any thread (a tool's, the system's) looked like the program's own. Its handlers for these
    signals are kept here and called after this one has written the faulting thread's stack to stderr (Henge's log):
    each frame as image+offset. SIGTRAP stays as it is (the JIT's own guard). */
