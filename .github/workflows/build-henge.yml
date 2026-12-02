@@ -133,10 +133,11 @@ jobs:
           cp /Users/runner/Desktop/Henge.ipa /Users/runner/Desktop/Gravity.ipa
           cp /Users/runner/Desktop/Henge.tipa /Users/runner/Desktop/Gravity.tipa
           TAG="${GITHUB_REF_NAME}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" /Users/runner/Desktop/Gravity.ipa /Users/runner/Desktop/Gravity.tipa --clobber
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" /Users/runner/Desktop/Gravity.ipa /Users/runner/Desktop/Gravity.tipa -R "${{ github.repository }}" --clobber
           else
             gh release create "$TAG" /Users/runner/Desktop/Gravity.ipa /Users/runner/Desktop/Gravity.tipa \
+              -R "${{ github.repository }}" \
               --title "Gravity $TAG" \
               --notes "Gravity iOS build from $GITHUB_SHA"
           fi
