@@ -9,7 +9,7 @@ edit a project, compile it, link it into an iPhone app, run it without a window 
 - **Nothing in `core/`**: the engine, the virtual Mac and Linux machines run as before.
 
 **Credits:** Henge, its engine and the Mac Apps loader this builds on (`tl/`) are Leviidev's and Henge's contributors'. The
-terminal and toolchain were added by Tomba247.
+terminal and toolchain were added by pusssnpur.
 
 ## What it is for
 

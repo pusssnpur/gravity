@@ -59,7 +59,7 @@ All the workarounds are written down in
 
 Gravity is built on [Henge](https://github.com/Leviidev/Henge) by
 **Leviidev**. Henge, its engine and running macOS on iPhone are Leviidev's
-work. Tomba247 made Gravity: the Linux machines, the coding terminal and
+work. pusssnpur made Gravity: the Linux machines, the coding terminal and
 the toolchain for Google Antigravity.
 
 GPL-2.0-or-later, like Henge. See [LICENSE](LICENSE). The old Henge readme

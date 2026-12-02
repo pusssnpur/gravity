@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Rewrites a release's title and notes in this fork's style (tools/release_notes.py).
 #   tools/release-notes.sh TAG ["what changed"]
-# Needs gh signed in (GH_TOKEN) and GITHUB_REPOSITORY (default: Tomba247/Henge).
+# Needs gh signed in (GH_TOKEN) and GITHUB_REPOSITORY (default: pusssnpur/gravity).
 set -euo pipefail
 TAG=$1
 CHANGE=${2:-}
-REPO=${GITHUB_REPOSITORY:-Tomba247/Henge}
+REPO=${GITHUB_REPOSITORY:-pusssnpur/gravity}
 HERE=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d)
 gh release view "$TAG" --repo "$REPO" --json name,body,assets > "$TMP/release.json"

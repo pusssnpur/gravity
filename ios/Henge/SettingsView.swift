@@ -231,11 +231,11 @@ struct SettingsView: View {
                     LabeledContent("Henge and its engine", value: "Leviidev")
                     Text("Henge, its engine and running macOS on iPhone are the work of Leviidev and Henge's contributors.")
                         .font(.footnote).foregroundStyle(.secondary)
-                    LabeledContent("Linux machines, coding terminal", value: "Tomba247")
-                    Text("Gravity is built on Henge by Leviidev. Tomba247 made Gravity: the Linux machines, the coding terminal and the toolchain for Google Antigravity.")
+                    LabeledContent("Linux machines, coding terminal", value: "pusssnpur")
+                    Text("Gravity is built on Henge by Leviidev. pusssnpur made Gravity: the Linux machines, the coding terminal and the toolchain for Google Antigravity.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Link("Henge by Leviidev", destination: URL(string: "https://github.com/Leviidev/Henge")!)
-                    Link("This fork", destination: URL(string: "https://github.com/Tomba247/Henge")!)
+                    Link("This fork", destination: URL(string: "https://github.com/pusssnpur/gravity")!)
                 }
                 .listRowBackground(Desk.card)
                 Section("Log") {

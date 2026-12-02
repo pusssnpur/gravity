@@ -123,6 +123,9 @@ targets:
           cp "$SRCROOT/../build/henge-tools.z" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/henge-tools.z"
           rm -f "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/tl-samples.dmg"
           cp -X "$SRCROOT/../build/tl-samples.dmg" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/tl-samples.dmg"
+          if [ -f "$SRCROOT/../build/Toolchain.tar.gz" ]; then
+            cp -X "$SRCROOT/../build/Toolchain.tar.gz" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Toolchain.tar.gz"
+          fi
         basedOnDependencyAnalysis: false
       - name: Embed the GPU libraries
         # The Linux machine's 3D: virglrenderer, libepoxy and ANGLE (scripts/build-gpu-deps.sh), when built.

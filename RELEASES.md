@@ -4,7 +4,7 @@
 doing the work. You say what you want ("port this open-source game"), Google Antigravity writes the code,
 builds it on the phone and fixes the errors. You get an unsigned IPA to sideload.
 
-**New? Read [docs/GETTING-STARTED.md](https://github.com/Tomba247/Henge/__PROT_BLOB_GRAVITY___1__/docs/GETTING-STARTED.md) first.** It takes you from
+**New? Read [docs/GETTING-STARTED.md](https://github.com/pusssnpur/gravity/__PROT_BLOB_GRAVITY___1__/docs/GETTING-STARTED.md) first.** It takes you from
 install to your first IPA.
 
 ## What's new
@@ -17,8 +17,8 @@ install to your first IPA.
 - Helper scripts (shims) for things the phone cannot do on its own: Windows resources
   (`henge-windres.py`), `llvm-readobj` (`readobj_shim.py`), `.a` archives (`ws-pack.py`),
   app icons (`henge-appicon.py`). See `__PROT_TOOLS_GRAVITY___0__`.
-- Guides: [GETTING-STARTED](https://github.com/Tomba247/Henge/__PROT_BLOB_GRAVITY___2__/docs/GETTING-STARTED.md), [BUILD-YOUR-TOOLCHAIN](https://github.com/Tomba247/Henge/__PROT_BLOB_GRAVITY___3__/docs/BUILD-YOUR-TOOLCHAIN.md),
-  [BUILD-NOTES](https://github.com/Tomba247/Henge/__PROT_BLOB_GRAVITY___4__/docs/BUILD-NOTES.md) (every phone workaround we found).
+- Guides: [GETTING-STARTED](https://github.com/pusssnpur/gravity/__PROT_BLOB_GRAVITY___2__/docs/GETTING-STARTED.md), [BUILD-YOUR-TOOLCHAIN](https://github.com/pusssnpur/gravity/__PROT_BLOB_GRAVITY___3__/docs/BUILD-YOUR-TOOLCHAIN.md),
+  [BUILD-NOTES](https://github.com/pusssnpur/gravity/__PROT_BLOB_GRAVITY___4__/docs/BUILD-NOTES.md) (every phone workaround we found).
 
 ## What you need
 - iPhone/iPad with A14 or M1 or newer, iOS 17+, a sideloader and JIT.

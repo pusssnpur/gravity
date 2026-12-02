@@ -5,7 +5,7 @@ These builds are tried on an iPhone 18 Pro Max with iOS 27.0.1.
 
 1. Download **Henge.ipa** from Downloads (**Henge.tipa** for TrollStore).
 2. Install it with SideStore, AltStore, Feather, FlareStore or another sideloader. To get updates in one of them, add the
-   source `https://raw.githubusercontent.com/Tomba247/Henge/source/source.json`.
+   source `https://raw.githubusercontent.com/pusssnpur/gravity/source/source.json`.
    Installing over an earlier build of this fork keeps your machines, programs and settings. Do not delete the old app
    first: that deletes them.
 3. If your certificate has it, sign with the **increased memory limit** entitlement.

@@ -3,7 +3,7 @@
 # Homebrew's python and ninja: clang, ld, the Swift compiler, the iPhone SDK, Python and a small shell, all of which
 # run in Henge itself. Holds Apple's tools: for your own use.   make_toolchain.sh OUT
 set -e
-HERE=${0:a:h}; O=$1; BREW=${BREW:-$HOME/homebrew}
+HERE=${0:a:h}; O=$1; BREW=${BREW:-$(brew --prefix 2>/dev/null || echo $HOME/homebrew)}
 X=$(xcode-select -p); T=$X/Toolchains/XcodeDefault.xctoolchain/usr; S=$(xcrun --sdk iphoneos --show-sdk-path); S=${S:A}
 mkdir -p $O/bin $O/lib $O/sdk; chmod -R u+w $O
 for b in clang ld swift-frontend libtool lipo install_name_tool llvm-nm llvm-objdump; do cp -L $T/bin/$b $O/bin/$b; done

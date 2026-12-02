@@ -14,6 +14,8 @@ int henge_tl_import_zip(const char *zip, const char *dir, char *err, size_t errl
 int henge_tl_import_pkg(const char *pkg, const char *dir, char *err, size_t errlen);
 /* Extracts the first regular file from a .tar.gz archive to out_path (chmod 0755). Returns 0 or -1 with err. */
 int henge_tl_extract_tgz_file(const char *tgz_path, const char *out_path, char *err, size_t errlen);
+/* Extracts a .tar.gz directory tree into out_dir (creating directories, symlinks, and files). Returns 0 or -1. */
+int henge_tl_extract_tgz_dir(const char *tgz_path, const char *out_dir, char *err, size_t errlen);
 
 /* What an app or program is. kind: what its code needs, worst first (an app linking AppKit is HENGE_TL_APPKIT even
    if it also links Foundation). 0, or -1 with a reason in err. */

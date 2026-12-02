@@ -144,6 +144,25 @@ enum ProjectMaker {
                                             "swift_flags", "bridging_header", "frameworks", "libraries", "link", "commands", "executable", "resources", "icon",
                                             "info", "run", "kind", "dylibs"]
 
+    private static let toolchainLock = NSLock()
+
+    /// Unpacks the bundled Toolchain.tar.gz into Projects/Toolchain if clang isn't there yet.
+    static func ensureToolchain(in projects: URL) {
+        toolchainLock.lock()
+        defer { toolchainLock.unlock() }
+        let dest = projects.appendingPathComponent("Toolchain", isDirectory: true)
+        let clang = dest.appendingPathComponent("bin/clang")
+        if FileManager.default.fileExists(atPath: clang.path) { return }
+        guard let archive = Bundle.main.url(forResource: "Toolchain", withExtension: "tar.gz") else { return }
+        try? FileManager.default.createDirectory(at: projects, withIntermediateDirectories: true)
+        var err = [CChar](repeating: 0, count: 512)
+        if henge_tl_extract_tgz_dir(archive.path, dest.path, &err, err.count) != 0 {
+            HengeLog.log("toolchain", "extract failed: \(String(cString: err))")
+        } else {
+            HengeLog.log("toolchain", "extracted bundled Toolchain to \(dest.path)")
+        }
+    }
+
     /// The build plan. `tools`: the toolchain's folder.
     static func plan(_ root: URL, tools: URL) throws -> ProjectBuilder.Plan {
         let o = try load(root)
@@ -153,6 +172,7 @@ enum ProjectMaker {
             return a
         }
         for k in o.keys where !keys.contains(k) { throw Failure("\(file): unknown key \"\(k)\". Known: \(keys.sorted().joined(separator: ", ")).") }
+        ensureToolchain(in: tools.deletingLastPathComponent())
         guard FileManager.default.fileExists(atPath: tools.appendingPathComponent("bin/clang").path) else {
             throw Failure("There is no toolchain: Files > Gravity > Projects needs the Toolchain folder.")
         }

@@ -65,7 +65,7 @@ jobs:
       - name: Install build tools
         run: |
           set -euxo pipefail
-          brew install xcodegen meson ninja pkg-config
+          brew install xcodegen meson ninja pkg-config cmake python@3.12
           # Runner images ship rustup; add the iOS target if it's missing.
           rustup target add aarch64-apple-ios || {
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -102,6 +102,12 @@ jobs:
       - name: Build the engine
         working-directory: Henge
         run: make ios-lib
+
+      - name: Build the phone toolchain
+        working-directory: Henge
+        run: |
+          zsh tools/phone-kit/make_toolchain.sh build/Toolchain
+          tar -czf build/Toolchain.tar.gz -C build/Toolchain .
 
       - name: Package Henge.ipa
         working-directory: Henge

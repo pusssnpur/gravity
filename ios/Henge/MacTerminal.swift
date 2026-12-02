@@ -159,6 +159,7 @@ final class TerminalSession: ObservableObject {
         let fm = FileManager.default
         try? fm.createDirectory(at: Self.projects, withIntermediateDirectories: true)
         try? fm.createDirectory(at: Self.home, withIntermediateDirectories: true)
+        ProjectMaker.ensureToolchain(in: Self.projects)
         let tmp = fm.temporaryDirectory.path
         // What Bun programs (Google Antigravity) need where no code may be generated: no JIT, and a SharedArrayBuffer.
         let pre = fm.temporaryDirectory.appendingPathComponent("terminal-preload.js")

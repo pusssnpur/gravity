@@ -454,3 +454,163 @@ int henge_tl_extract_tgz_file(const char *tgz_path, const char *out_path, char *
     if (!extracted) { snprintf(err, errlen, "Archive contained no file."); return -1; }
     return 0;
 }
+
+static void tgz_mkdir_p(const char *path) {
+    char tmp[4096];
+    snprintf(tmp, sizeof tmp, "%s", path);
+    for (char *p = tmp + 1; *p; p++) {
+        if (*p == '/') { *p = '\0'; mkdir(tmp, 0755); *p = '/'; }
+    }
+    mkdir(tmp, 0755);
+}
+
+static int tgz_read_exact(gzFile gz, void *dst, size_t len) {
+    char *p = dst;
+    size_t off = 0;
+    while (off < len) {
+        int n = gzread(gz, p + off, (unsigned)(len - off > 65536 ? 65536 : len - off));
+        if (n <= 0) return -1;
+        off += (size_t)n;
+    }
+    return 0;
+}
+
+static int tgz_skip_exact(gzFile gz, unsigned long long len) {
+    char scratch[4096];
+    while (len > 0) {
+        unsigned chunk = len > sizeof scratch ? (unsigned)sizeof scratch : (unsigned)len;
+        if (tgz_read_exact(gz, scratch, chunk) != 0) return -1;
+        len -= chunk;
+    }
+    return 0;
+}
+
+int henge_tl_extract_tgz_dir(const char *tgz_path, const char *out_dir, char *err, size_t errlen) {
+    gzFile gz = gzopen(tgz_path, "rb");
+    if (!gz) { snprintf(err, errlen, "Could not open %s.", tgz_path); return -1; }
+    tgz_mkdir_p(out_dir);
+    unsigned char hdr[512];
+    char pax_path[4096] = "", pax_link[4096] = "";
+    while (gzread(gz, hdr, 512) == 512) {
+        int zero = 1;
+        for (int i = 0; i < 512; i++) if (hdr[i]) { zero = 0; break; }
+        if (zero) break;
+        unsigned long long size = 0;
+        for (int i = 124; i < 136 && hdr[i]; i++) {
+            if (hdr[i] >= '0' && hdr[i] <= '7') size = size * 8 + (unsigned)(hdr[i] - '0');
+        }
+        unsigned mode = 0;
+        for (int i = 100; i < 108 && hdr[i]; i++) {
+            if (hdr[i] >= '0' && hdr[i] <= '7') mode = mode * 8 + (unsigned)(hdr[i] - '0');
+        }
+        char type = (char)hdr[156];
+        unsigned long long pad = (512ULL - (size % 512ULL)) % 512ULL;
+        if (type == 'x' || type == 'g') {
+            if (size < 65536) {
+                char *buf = malloc((size_t)size + 1);
+                if (buf && tgz_read_exact(gz, buf, (size_t)size) == 0) {
+                    buf[size] = '\0';
+                    char *cur = buf, *end = buf + size;
+                    while (cur < end) {
+                        char *sp = memchr(cur, ' ', (size_t)(end - cur));
+                        if (!sp) break;
+                        long rec_len = strtol(cur, NULL, 10);
+                        if (rec_len <= 0 || cur + rec_len > end) break;
+                        char *kv = sp + 1;
+                        size_t kv_len = (size_t)(cur + rec_len - kv);
+                        if (kv_len > 0 && kv[kv_len - 1] == '\n') kv_len--;
+                        if (kv_len > 5 && !strncmp(kv, "path=", 5)) {
+                            size_t n = kv_len - 5 < sizeof pax_path - 1 ? kv_len - 5 : sizeof pax_path - 1;
+                            memcpy(pax_path, kv + 5, n); pax_path[n] = '\0';
+                        } else if (kv_len > 9 && !strncmp(kv, "linkpath=", 9)) {
+                            size_t n = kv_len - 9 < sizeof pax_link - 1 ? kv_len - 9 : sizeof pax_link - 1;
+                            memcpy(pax_link, kv + 9, n); pax_link[n] = '\0';
+                        }
+                        cur += rec_len;
+                    }
+                }
+                free(buf);
+                if (tgz_skip_exact(gz, pad) != 0) break;
+            } else {
+                if (tgz_skip_exact(gz, size + pad) != 0) break;
+            }
+            continue;
+        }
+        char rel[4096];
+        if (pax_path[0]) {
+            snprintf(rel, sizeof rel, "%s", pax_path);
+        } else {
+            char name[101], prefix[156];
+            memcpy(name, hdr, 100); name[100] = '\0';
+            memcpy(prefix, hdr + 345, 155); prefix[155] = '\0';
+            if (prefix[0]) snprintf(rel, sizeof rel, "%s/%s", prefix, name);
+            else snprintf(rel, sizeof rel, "%s", name);
+        }
+        char linkname[4096];
+        if (pax_link[0]) {
+            snprintf(linkname, sizeof linkname, "%s", pax_link);
+        } else {
+            memcpy(linkname, hdr + 157, 100); linkname[100] = '\0';
+        }
+        pax_path[0] = '\0';
+        pax_link[0] = '\0';
+
+        const char *rp = rel;
+        while (*rp == '.' && rp[1] == '/') rp += 2;
+        while (*rp == '/') rp++;
+        if (!*rp || !strcmp(rp, ".") || strstr(rp, "..")) {
+            if (type == '0' || type == '\0') tgz_skip_exact(gz, size + pad);
+            continue;
+        }
+        char dst[4096];
+        snprintf(dst, sizeof dst, "%s/%s", out_dir, rp);
+        char parent[4096];
+        snprintf(parent, sizeof parent, "%s", dst);
+        char *sl = strrchr(parent, '/');
+        if (sl) { *sl = '\0'; tgz_mkdir_p(parent); }
+
+        if (type == '5') {
+            tgz_mkdir_p(dst);
+        } else if (type == '2') {
+            unlink(dst);
+            symlink(linkname, dst);
+        } else if (type == '1') {
+            char target[4096];
+            const char *lp = linkname;
+            while (*lp == '.' && lp[1] == '/') lp += 2;
+            while (*lp == '/') lp++;
+            snprintf(target, sizeof target, "%s/%s", out_dir, lp);
+            unlink(dst);
+            link(target, dst);
+        } else if (type == '0' || type == '\0') {
+            unlink(dst);
+            int out = open(dst, O_CREAT | O_TRUNC | O_WRONLY, mode ? mode : 0644);
+            if (out < 0) {
+                snprintf(err, errlen, "Could not write %s: %s", dst, strerror(errno));
+                gzclose(gz);
+                return -1;
+            }
+            char buf[65536];
+            unsigned long long rem = size;
+            while (rem > 0) {
+                unsigned chunk = rem > sizeof buf ? (unsigned)sizeof buf : (unsigned)rem;
+                int n = gzread(gz, buf, chunk);
+                if (n <= 0) { close(out); snprintf(err, errlen, "Truncated archive."); gzclose(gz); return -1; }
+                ssize_t off = 0;
+                while (off < n) {
+                    ssize_t w = write(out, buf + off, (size_t)(n - off));
+                    if (w <= 0) { close(out); snprintf(err, errlen, "Write failed: %s", strerror(errno)); gzclose(gz); return -1; }
+                    off += w;
+                }
+                rem -= (unsigned long long)n;
+            }
+            close(out);
+            if (mode) chmod(dst, mode);
+            if (tgz_skip_exact(gz, pad) != 0) break;
+        } else {
+            if (size + pad > 0 && tgz_skip_exact(gz, size + pad) != 0) break;
+        }
+    }
+    gzclose(gz);
+    return 0;
+}
