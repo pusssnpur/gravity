@@ -820,7 +820,7 @@ final class TerminalUIView: UIView, UIKeyInput, UITextInputTraits, UIEditMenuInt
 
 /// The terminal's own look: true black for an OLED screen, and text that stands out on it.
 enum TerminalLook {
-    static let accent = UIColor(red: 1, green: 0.55, blue: 0.4, alpha: 1)
+    static let accent = UIColor(red: 0.29, green: 0.87, blue: 0.50, alpha: 1)
     /// A colour a program chose, as text on black: its hue, brought up until it reads well.
     static func readable(_ v: UInt32) -> UIColor {
         let c = [v >> 16 & 255, v >> 8 & 255, v & 255].map { Double($0) / 255 }

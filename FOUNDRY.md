@@ -30,7 +30,7 @@ add a toolchain, start Google Antigravity, build your first IPA. The toolchain i
 (it has Apple parts); **[docs/BUILD-YOUR-TOOLCHAIN.md](docs/BUILD-YOUR-TOOLCHAIN.md)**
 shows how to make your own.
 
-**Coming from Henge?** Gravity uses the same package ID as Henge (`com.henge.app`), so it
+**Coming from Henge?** Gravity uses the same package ID as Henge (`com.pusssnpur.gravity`), so it
 installs **over** Henge and keeps all of Henge's files: Toolchain,
 Toolkit, your Linux machines and Macs stay where they are. Nothing needs
 copying.

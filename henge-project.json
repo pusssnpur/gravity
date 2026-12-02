@@ -1,6 +1,6 @@
 {
   "name": "Henge",
-  "bundle_id": "com.henge.app",
+  "bundle_id": "com.pusssnpur.gravity",
   "version": "0.4.0",
   "min_ios": "17.0",
   "commands": [
@@ -74,7 +74,7 @@
   "info": {
     "CFBundleURLTypes": [
       {
-        "CFBundleURLName": "com.henge.app",
+        "CFBundleURLName": "com.pusssnpur.gravity",
         "CFBundleURLSchemes": [
           "henge"
         ]
@@ -130,8 +130,8 @@
     "CFBundleDevelopmentRegion": "en",
     "LSRequiresIPhoneOS": true,
     "BGTaskSchedulerPermittedIdentifiers": [
-      "com.henge.app.pairing.*",
-      "com.henge.app.*"
+      "com.pusssnpur.gravity.pairing.*",
+      "com.pusssnpur.gravity.*"
     ],
     "CFBundleExecutable": "Henge",
     "LSSupportsOpeningDocumentsInPlace": true,
@@ -176,7 +176,7 @@
     ],
     "DTPlatformName": "iphoneos",
     "HengeBuildCommit": "Gravity, built on the phone (based on Henge by Leviidev)",
-    "CFBundleIdentifier": "com.henge.app",
+    "CFBundleIdentifier": "com.pusssnpur.gravity",
     "MinimumOSVersion": "17.0"
   }
 }

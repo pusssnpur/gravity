@@ -9,7 +9,7 @@ import StikJIT
 /// LocalDevVPN and services the script's trap requests until Henge detaches.
 private enum HengeJITWork {
     /// One request at a time: enabling JIT holds this queue while the debugger is attached.
-    static let queue = DispatchQueue(label: "com.henge.app.jit-helper")
+    static let queue = DispatchQueue(label: "com.pusssnpur.gravity.jit-helper")
 
     static func handle(_ request: HengeJITRequest) -> HengeJITRequest.Response {
         let manager = FileManager.default

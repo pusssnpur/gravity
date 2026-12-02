@@ -12,9 +12,9 @@ enum Desk {
     static let text = tone(light: (17, 19, 24), dark: (255, 255, 255))
     static let dim = tone(light: (92, 97, 112), dark: (184, 184, 184))
     static let faint = tone(light: (138, 143, 157), dark: (130, 130, 130))
-    static let accent = Color(red: 214 / 255, green: 104 / 255, blue: 72 / 255)
-    /// Coral for tints and text: lighter on the black page, deeper on the light one.
-    static let accentLight = tone(light: (190, 84, 52), dark: (255, 140, 102))
+    static let accent = Color(red: 22 / 255, green: 163 / 255, blue: 74 / 255)
+    /// Green for tints and text: lighter on the black page, deeper on the light one.
+    static let accentLight = tone(light: (21, 128, 61), dark: (74, 222, 128))
     static let good = tone(light: (20, 145, 90), dark: (57, 217, 138))
     static let warn = tone(light: (184, 119, 0), dark: (255, 188, 46))
     static let bad = tone(light: (210, 56, 43), dark: (255, 122, 112))

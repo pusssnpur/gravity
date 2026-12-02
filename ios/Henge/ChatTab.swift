@@ -10,7 +10,7 @@ import ImageIO
 // MARK: - Saved settings
 
 enum ChatKeychain {
-    private static let service = "com.henge.chat"
+    private static let service = "com.pusssnpur.gravity.chat"
     private static let account = "api-key"
 
     static func load() -> String {
@@ -1063,7 +1063,7 @@ enum Oled {
     static let dim = Color(white: 0.55)
     static let faint = Color(white: 0.36)
     static let line = Color(white: 0.22)
-    static let orange = Color(red: 0.85, green: 0.47, blue: 0.34)
+    static let orange = Color(red: 0.25, green: 0.85, blue: 0.45)
     static let user = Color(white: 0.09)
     static let good = Color(red: 0.19, green: 1, blue: 0.59)
     static let bad = Color(red: 1, green: 0.48, blue: 0.44)

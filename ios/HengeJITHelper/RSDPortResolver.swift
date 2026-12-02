@@ -27,7 +27,7 @@ enum RSDPortResolver {
     /// Blocks for at most `timeout`. Call it off the main thread.
     static func resolve(timeout: TimeInterval = 4) -> Result {
         let state = State()
-        let queue = DispatchQueue(label: "com.henge.app.jit-helper.rsd-port")
+        let queue = DispatchQueue(label: "com.pusssnpur.gravity.jit-helper.rsd-port")
         let context = Unmanaged.passRetained(state)
         defer { context.release() }
 

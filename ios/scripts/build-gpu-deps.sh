@@ -216,7 +216,7 @@ for f in $libs; do
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>$name</string>
-<key>CFBundleIdentifier</key><string>com.henge.gpu.$(echo "$name" | tr '_' '-')</string>
+<key>CFBundleIdentifier</key><string>com.pusssnpur.gravity.gpu.$(echo "$name" | tr '_' '-')</string>
 <key>CFBundleName</key><string>$name</string>
 <key>CFBundlePackageType</key><string>FMWK</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
