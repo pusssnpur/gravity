@@ -56,7 +56,8 @@ static void finish(int code) {
     if (on_exit_cb) on_exit_cb(code);
 }
 
-static int is_term(int fd) { return fd >= 0 && fd <= 2; }
+static _Atomic unsigned char tty_fds[1024];
+static int is_term(int fd) { return (fd >= 0 && fd <= 2) || (fd >= 3 && fd < 1024 && atomic_load(&tty_fds[fd])); }
 static int term_isatty(int fd) { return is_term(fd) ? 1 : isatty(fd); }
 static int term_tcgetattr(int fd, struct termios *t) {
     if (!is_term(fd)) return tcgetattr(fd, t);
@@ -329,6 +330,11 @@ static const char *seen(const char *path) {
     return own[0] ? own : path;
 }
 static int term_open(const char *path, int flags, ...) {
+    if (path && !strcmp(path, "/dev/tty")) {
+        int fd = dup(0);
+        if (fd >= 3 && fd < 1024) atomic_store(&tty_fds[fd], 1);
+        return fd;
+    }
     mode_t mode = 0;
     if (flags & O_CREAT) {
         va_list ap;
@@ -340,6 +346,11 @@ static int term_open(const char *path, int flags, ...) {
     if (p != path) return open(p, O_RDONLY | O_CLOEXEC);
     int (*next)(const char *, int, ...) = tl_runtime_lookup("_open");
     return (next ? next : open)(path, flags, mode);
+}
+static int term_close(int fd) {
+    if (fd >= 3 && fd < 1024) atomic_store(&tty_fds[fd], 0);
+    int (*next)(int) = tl_runtime_lookup("_close");
+    return (next ? next : close)(fd);
 }
 static int term_access(const char *path, int mode) {
     const char *p = seen(path);
@@ -427,6 +438,7 @@ static void *first_lookup(const char *symbol) {
     if (!strcmp(symbol, "_wait4")) return (void *)term_wait4;
     if (!strcmp(symbol, "_waitpid")) return (void *)term_waitpid;
     if (!strcmp(symbol, "_open")) return (void *)term_open;
+    if (!strcmp(symbol, "_close")) return (void *)term_close;
     if (!strcmp(symbol, "_access")) return (void *)term_access;
     if (!strcmp(symbol, "_stat")) return (void *)term_stat;
     if (!strcmp(symbol, "_kevent")) return (void *)term_kevent;
