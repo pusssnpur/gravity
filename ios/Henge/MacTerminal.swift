@@ -213,10 +213,20 @@ final class TerminalSession: ObservableObject {
             }, { code in
                 HengeLog.log("macapps", "terminal: the program ended with \(code)")
                 TerminalSession.shared.hasEnded()
+                if code != 0, let data = try? Data(contentsOf: HengeLog.logFileURL),
+                   let text = String(data: data.suffix(4096), encoding: .utf8) {
+                    let tail = text.split(separator: "\n").suffix(12).joined(separator: "\r\n")
+                    let msg = "\r\n[Exited with code \(code)]\r\n\(tail)\r\n"
+                    TerminalSession.shared.output(Array(msg.utf8))
+                }
                 DispatchQueue.main.async { TerminalSession.shared.status = "Ended (\(code)). Quit Gravity to run it again." }
             }, &err, err.count)
             let why = String(cString: err)
-            if rc != 0 { HengeLog.log("macapps", "terminal: could not start \(name): \(why)") }
+            if rc != 0 {
+                HengeLog.log("macapps", "terminal: could not start \(name): \(why)")
+                let msg = "\r\nCould not start \(name): \(why)\r\n"
+                TerminalSession.shared.output(Array(msg.utf8))
+            }
             await MainActor.run {
                 self.status = rc == 0 ? "" : "Could not start it: \(why)"
                 let (c, r) = self.read { ($0.cols, $0.rows) }

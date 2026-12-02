@@ -527,6 +527,7 @@ int henge_tl_term_start(const char *path, const char *const *args, const char *c
     fprintf(stderr, "henge: term: loaded at %p, %zu MB, %zu MB of the region, %d missing symbols\n", tl_image_base(image),
             tl_image_size(image) >> 20, host.used >> 20, tl_missing_count());
     for (int i = 0; i < tl_missing_count() && i < 20; i++) fprintf(stderr, "henge: term: missing %s\n", tl_missing_name(i));
+    pthread_once(&room_once, give_room);
     int sv[2];
     if (socketpair(AF_UNIX, SOCK_STREAM, 0, sv)) return snprintf(err, errlen, "No terminal: %s", strerror(errno)), -1;
     host_fd = sv[0];
