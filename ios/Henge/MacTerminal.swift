@@ -159,7 +159,6 @@ final class TerminalSession: ObservableObject {
         let fm = FileManager.default
         try? fm.createDirectory(at: Self.projects, withIntermediateDirectories: true)
         try? fm.createDirectory(at: Self.home, withIntermediateDirectories: true)
-        ProjectMaker.ensureToolchain(in: Self.projects)
         let tmp = fm.temporaryDirectory.path
         // What Bun programs (Google Antigravity) need where no code may be generated: no JIT, and a SharedArrayBuffer.
         let pre = fm.temporaryDirectory.appendingPathComponent("terminal-preload.js")
@@ -200,6 +199,7 @@ final class TerminalSession: ObservableObject {
         let path = app.executable, dir = (projects.count == 1 ? projects[0] : Self.projects).path, name = app.name
         HengeLog.log("macapps", "terminal: opening \(name) (\(cols) by \(rows))")
         Task.detached(priority: .userInitiated) {
+            ProjectMaker.ensureToolchain(in: Self.projects)
             var err = [CChar](repeating: 0, count: 512)
             var a: [UnsafePointer<CChar>?] = args.map { UnsafePointer(strdup($0)) } + [nil]
             var e: [UnsafePointer<CChar>?] = env.map { UnsafePointer(strdup($0)) } + [nil]
