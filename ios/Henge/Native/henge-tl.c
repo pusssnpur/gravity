@@ -558,7 +558,10 @@ int henge_tl_extract_tgz_dir(const char *tgz_path, const char *out_dir, char *er
         const char *rp = rel;
         while (*rp == '.' && rp[1] == '/') rp += 2;
         while (*rp == '/') rp++;
-        if (!*rp || !strcmp(rp, ".") || strstr(rp, "..")) {
+        size_t rlen = strlen(rp);
+        int bad_rel = !*rp || !strcmp(rp, ".") || !strcmp(rp, "..") || !strncmp(rp, "../", 3) ||
+                      strstr(rp, "/../") != NULL || (rlen >= 3 && !strcmp(rp + rlen - 3, "/.."));
+        if (bad_rel) {
             if (type == '0' || type == '\0') tgz_skip_exact(gz, size + pad);
             continue;
         }

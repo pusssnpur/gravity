@@ -170,7 +170,10 @@ final class MacAppsStore: ObservableObject {
             var trouble: String?
             do {
                 let manifestURL = URL(string: "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json")!
-                let (manifestData, _) = try await URLSession.shared.data(from: manifestURL)
+                let (manifestData, manifestResp) = try await URLSession.shared.data(from: manifestURL)
+                if let http = manifestResp as? HTTPURLResponse, http.statusCode != 200 {
+                    throw NSError(domain: "Gravity", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Manifest server returned HTTP \(http.statusCode)."])
+                }
                 guard let obj = try JSONSerialization.jsonObject(with: manifestData) as? [String: Any],
                       let dlStr = obj["url"] as? String,
                       let dlURL = URL(string: dlStr) else {
@@ -180,8 +183,11 @@ final class MacAppsStore: ObservableObject {
                 await MainActor.run {
                     self.busy = version.isEmpty ? "Downloading Google Antigravity CLI…" : "Downloading Google Antigravity CLI \(version)…"
                 }
-                let (tmpURL, _) = try await URLSession.shared.download(from: dlURL)
+                let (tmpURL, dlResp) = try await URLSession.shared.download(from: dlURL)
                 defer { try? FileManager.default.removeItem(at: tmpURL) }
+                if let http = dlResp as? HTTPURLResponse, http.statusCode != 200 {
+                    throw NSError(domain: "Gravity", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Download failed with HTTP \(http.statusCode)."])
+                }
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
                 let dest = folder.appendingPathComponent("antigravity")
                 try? FileManager.default.removeItem(at: dest)
